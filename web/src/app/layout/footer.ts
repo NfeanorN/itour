@@ -44,7 +44,10 @@ import { AralaLogo } from '../shared/arala-logo';
       </div>
 
       <div class="wrap bottom">
-        <span>© 2026 ARALA Tours · {{ i18n.t('Италия · Франция · Швейцария', 'Италия · Франция · Швейцария') }}</span>
+        <span>
+          © 2026–2027 ARALA Tours ·
+          {{ i18n.t('Италия · Испания · Франция · Швейцария', 'Италия · Испания · Франция · Швейцария') }}
+        </span>
         <span>{{ i18n.t('Алматы, Қазақстан', 'Алматы, Казахстан') }}</span>
       </div>
     </footer>

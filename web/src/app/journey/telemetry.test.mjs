@@ -101,25 +101,37 @@ test('statusForPhase supports both Kazakh (default) and Russian status labels', 
   assert.equal(statusForPhase(0.97, 'plane', false, 'ru').tone, 'arrived');
 });
 
-test('ARALA bilingual Classic Eurotour data has complete kk & ru pairs', () => {
-  assert.equal(TOUR_WAVES.length, 4);
-  assert.equal(TOUR_WAVES[0].dates.kk, '21–29 қаңтар');
-  assert.equal(TOUR_WAVES[0].dates.ru, '21–29 января');
-  assert.equal(TOUR_WAVES[0].price, '1 190 000 ₸');
-  assert.equal(TOUR_WAVES[3].price, '1 250 000 ₸');
+test('ARALA bilingual Classic Eurotour data has Summer 2027 + Barcelona and complete kk & ru pairs', () => {
+  assert.equal(TOUR_WAVES.length, 8);
+  const summer = TOUR_WAVES.filter((w) => w.season === 'summer-2027');
+  const winterSpring = TOUR_WAVES.filter((w) => w.season === 'winter-spring');
+  assert.equal(summer.length, 4);
+  assert.equal(winterSpring.length, 4);
+  assert.equal(summer[0].dates.kk, '2–12 маусым 2027');
+  assert.equal(summer[1].dates.kk, '28 маусым – 6 шілде 2027');
+  assert.equal(summer[2].dates.kk, '19–29 шілде 2027');
+  assert.equal(summer[3].dates.kk, '18–26 тамыз 2027');
+  assert.equal(summer[0].price.kk, 'WhatsApp-тан білу');
+  assert.equal(summer[0].price.ru, 'По запросу');
+  assert.equal(winterSpring[0].price.kk, '1 190 000 ₸');
+  assert.equal(winterSpring[3].price.ru, '1 250 000 ₸');
+
   assert.equal(INCLUDED.length, 7);
   assert.equal(EXCLUDED.length, 6);
   assert.equal(ADVANTAGES.length, 6);
   assert.equal(MOMENTS.length, 8);
-  assert.equal(CHAPTERS.length, 6);
-  assert.ok(LEGS.length >= 10);
+  assert.equal(CHAPTERS.length, 7);
+  assert.ok(CHAPTERS.some((c) => c.id === 'barcelona' && c.countryKey === 'spain'));
+  assert.equal(LEGS.length, 12);
+  assert.ok(LEGS.some((l) => l.id === 'fco-bcn' && l.from === 'rome' && l.to === 'barcelona'));
+  assert.ok(LEGS.some((l) => l.id === 'bcn-cdg' && l.from === 'barcelona' && l.to === 'paris'));
 
   for (const item of [...INCLUDED, ...EXCLUDED]) {
     assert.ok(item.kk.trim().length > 0 && item.ru.trim().length > 0);
   }
-  const url = whatsappLink(WHATSAPP_TOURS, 'Сәлеметсіз бе! 4–13 наурыз');
+  const url = whatsappLink(WHATSAPP_TOURS, 'Сәлеметсіз бе! 2–12 маусым 2027');
   assert.ok(url.startsWith('https://wa.me/77066089508?text='));
-  assert.ok(url.includes(encodeURIComponent('4–13 наурыз')));
+  assert.ok(url.includes(encodeURIComponent('2–12 маусым 2027')));
 });
 
 test('map uses preloaded local 50m vector canvas (zero external tiles), Kazakh-native fonts, and clean regressions', () => {

@@ -3,7 +3,12 @@
     <div class="hero">
       <div class="hero-copy">
         <span class="country-pill">
-          {{ i18n.t('🇮🇹 ИТАЛИЯ · 🇫🇷 ФРАНЦИЯ · 🇨🇭 ШВЕЙЦАРИЯ', '🇮🇹 ИТАЛИЯ · 🇫🇷 ФРАНЦИЯ · 🇨🇭 ШВЕЙЦАРИЯ') }}
+          {{
+            i18n.t(
+              '🇮🇹 ИТАЛИЯ · 🇪🇸 ИСПАНИЯ · 🇫🇷 ФРАНЦИЯ · 🇨🇭 ШВЕЙЦАРИЯ',
+              '🇮🇹 ИТАЛИЯ · 🇪🇸 ИСПАНИЯ · 🇫🇷 ФРАНЦИЯ · 🇨🇭 ШВЕЙЦАРИЯ'
+            )
+          }}
         </span>
         <h1>
           @if (i18n.lang() === 'kk') {
@@ -17,8 +22,8 @@
         <p class="hero-lead">
           {{
             i18n.t(
-              'Милан, Венеция, Рим және Ватикан, Париж, Базель, Цюрих — сондай-ақ Швейцария Альпі тауларындағы толық бағдарлама: Лаутербруннен және биік таулы Мюррен.',
-              'Милан, Венеция, Рим и Ватикан, Париж, Базель, Цюрих — и полноценная программа в Швейцарских Альпах: Лаутербруннен и высокогорный Мюррен.'
+              'Милан, Венеция, Рим және Ватикан, жаңадан қосылған Барселона, Париж, Базель, Цюрих — сондай-ақ Швейцария Альпі тауларындағы толық бағдарлама: Лаутербруннен және биік таулы Мюррен.',
+              'Милан, Венеция, Рим и Ватикан, новинка маршрута Барселона, Париж, Базель, Цюрих — и полноценная программа в Швейцарских Альпах: Лаутербруннен и высокогорный Мюррен.'
             )
           }}
         </p>
@@ -70,8 +75,8 @@
             referrerpolicy="no-referrer"
           />
           <div>
-            <strong>{{ i18n.t('3 ел · 8 қала', '3 страны · 8 городов') }}</strong>
-            <span>{{ i18n.t('Алматыдан ұшу', 'Вылет из Алматы') }}</span>
+            <strong>{{ i18n.t('4 ел · 9 қала', '4 страны · 9 городов') }}</strong>
+            <span>{{ i18n.t('Алматыдан ұшу · + Барселона', 'Вылет из Алматы · + Барселона') }}</span>
           </div>
         </div>
       </div>
@@ -99,20 +104,50 @@
       </p>
     </header>
 
-    <div class="waves">
-      @for (w of waves; track w.id) {
-        <button type="button" class="wave-card" (click)="openBooking(w)">
-          <div class="wave-top">
-            <span class="wave-tag">{{ i18n.pick(w.tag) }}</span>
-            <span class="wave-dur">{{ i18n.pick(w.duration) }}</span>
-          </div>
-          <strong class="wave-dates">{{ i18n.pick(w.dates) }}</strong>
-          <div class="wave-bottom">
-            <span class="wave-price">{{ w.price }}</span>
-            <span class="wave-cta">{{ i18n.t('Таңдау →', 'Выбрать →') }}</span>
-          </div>
-        </button>
-      }
+    <div class="season-block">
+      <div class="season-head">
+        <h3>{{ i18n.t('Жаз 2027', 'Лето 2027') }}</h3>
+        <span class="season-pill season-pill--new">
+          🇪🇸 {{ i18n.t('Жаңадан қосылды · Барселона', 'Новинка маршрута · Барселона') }}
+        </span>
+      </div>
+      <div class="waves">
+        @for (w of summerWaves; track w.id) {
+          <button type="button" class="wave-card wave-card--summer" (click)="openBooking(w)">
+            <div class="wave-top">
+              <span class="wave-tag">{{ i18n.pick(w.tag) }}</span>
+              <span class="wave-dur">{{ i18n.pick(w.duration) }}</span>
+            </div>
+            <strong class="wave-dates">{{ i18n.pick(w.dates) }}</strong>
+            <div class="wave-bottom">
+              <span class="wave-price wave-price--ask">{{ i18n.pick(w.price) }}</span>
+              <span class="wave-cta">{{ i18n.t('Таңдау →', 'Выбрать →') }}</span>
+            </div>
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="season-block">
+      <div class="season-head">
+        <h3>{{ i18n.t('Қыс–Көктем', 'Зима–Весна') }}</h3>
+        <span class="season-pill">{{ i18n.t('1 190 000 ₸ бастап', 'от 1 190 000 ₸') }}</span>
+      </div>
+      <div class="waves">
+        @for (w of winterSpringWaves; track w.id) {
+          <button type="button" class="wave-card" (click)="openBooking(w)">
+            <div class="wave-top">
+              <span class="wave-tag">{{ i18n.pick(w.tag) }}</span>
+              <span class="wave-dur">{{ i18n.pick(w.duration) }}</span>
+            </div>
+            <strong class="wave-dates">{{ i18n.pick(w.dates) }}</strong>
+            <div class="wave-bottom">
+              <span class="wave-price">{{ i18n.pick(w.price) }}</span>
+              <span class="wave-cta">{{ i18n.t('Таңдау →', 'Выбрать →') }}</span>
+            </div>
+          </button>
+        }
+      </div>
     </div>
 
     <div class="bento-details">
@@ -177,10 +212,13 @@
 
         <div class="country-tabs" role="tablist" [attr.aria-label]="i18n.t('Елдер сүзгісі', 'Фильтр по странам')">
           <button type="button" [class.is-on]="countryFilter() === 'all'" (click)="countryFilter.set('all')">
-            {{ i18n.t('Барлығы (6)', 'Все (6)') }}
+            {{ i18n.t('Барлығы (7)', 'Все (7)') }}
           </button>
           <button type="button" [class.is-on]="countryFilter() === 'italy'" (click)="countryFilter.set('italy')">
             🇮🇹 Италия
+          </button>
+          <button type="button" [class.is-on]="countryFilter() === 'spain'" (click)="countryFilter.set('spain')">
+            🇪🇸 {{ i18n.t('Испания · Жаңа', 'Испания · Новинка') }}
           </button>
           <button type="button" [class.is-on]="countryFilter() === 'france'" (click)="countryFilter.set('france')">
             🇫🇷 Франция
@@ -215,8 +253,8 @@
       <p class="sec-lead">
         {{
           i18n.t(
-            'ARALA топтарының Милан, Венеция, Рим, Ватикан, Париж, Цюрих және Швейцария Альпісіндегі шынайы фотолары. Жақыннан көру үшін кез келген суретті басыңыз.',
-            'Реальные фотографии групп ARALA из Милана, Венеции, Рима, Ватикана, Парижа, Цюриха и Швейцарских Альп. Нажмите на любой кадр, чтобы рассмотреть ближе.'
+            'ARALA топтарының Милан, Венеция, Рим, Ватикан, Барселона, Париж, Цюрих және Швейцария Альпісіндегі шынайы фотолары. Жақыннан көру үшін кез келген суретті басыңыз.',
+            'Реальные фотографии групп ARALA из Милана, Венеции, Рима, Ватикана, Барселоны, Парижа, Цюриха и Швейцарских Альп. Нажмите на любой кадр, чтобы рассмотреть ближе.'
           )
         }}
       </p>
@@ -392,11 +430,20 @@
             <label>
               {{ i18n.t('Классикалық Еуротур күндері', 'Даты Классического Евротура') }}
               <select formControlName="waveId">
-                @for (w of waves; track w.id) {
-                  <option [value]="w.id">
-                    {{ i18n.pick(w.dates) }} — {{ w.price }}
-                  </option>
-                }
+                <optgroup [label]="i18n.t('Жаз 2027 (+ Барселона)', 'Лето 2027 (+ Барселона)')">
+                  @for (w of summerWaves; track w.id) {
+                    <option [value]="w.id">
+                      {{ i18n.pick(w.dates) }} · {{ i18n.pick(w.duration) }}
+                    </option>
+                  }
+                </optgroup>
+                <optgroup [label]="i18n.t('Қыс–Көктем', 'Зима–Весна')">
+                  @for (w of winterSpringWaves; track w.id) {
+                    <option [value]="w.id">
+                      {{ i18n.pick(w.dates) }} — {{ i18n.pick(w.price) }}
+                    </option>
+                  }
+                </optgroup>
                 <option value="help">{{ i18n.t('Күн таңдауға көмектесіңізші', 'Помогите выбрать даты') }}</option>
               </select>
             </label>

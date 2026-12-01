@@ -48,6 +48,8 @@ export class Home {
   readonly heroSecondary = HERO_SECONDARY_IMAGE;
   readonly routeSummary = ROUTE_SUMMARY;
   readonly waves = TOUR_WAVES;
+  readonly summerWaves = TOUR_WAVES.filter((w) => w.season === 'summer-2027');
+  readonly winterSpringWaves = TOUR_WAVES.filter((w) => w.season === 'winter-spring');
   readonly chapters = CHAPTERS;
   readonly moments = MOMENTS;
   readonly included = INCLUDED;
@@ -78,8 +80,8 @@ export class Home {
     whatsappLink(
       WHATSAPP_TOURS,
       this.i18n.t(
-        'Сәлеметсіз бе! ARALA Классикалық Еуротуры (Италия, Франция, Швейцария) қызықтырады.',
-        'Здравствуйте! Интересует Классический Евротур ARALA (Италия, Франция, Швейцария).',
+        'Сәлеметсіз бе! ARALA Классикалық Еуротуры (Италия, Испания, Франция, Швейцария) қызықтырады.',
+        'Здравствуйте! Интересует Классический Евротур ARALA (Италия, Испания, Франция, Швейцария).',
       ),
     ),
   );
@@ -146,6 +148,7 @@ export class Home {
     if (!found) {
       return lang === 'kk' ? 'Күн таңдауға көмектесіңізші' : 'Помогите выбрать даты';
     }
-    return `${found.dates[lang]} (${found.price})`;
+    const meta = found.season === 'summer-2027' ? found.tag[lang] : found.price[lang];
+    return `${found.dates[lang]} (${meta})`;
   }
 }

@@ -67,6 +67,9 @@ const RADAR_WAYPOINTS: Array<{ code: string; name: string; lon: number; lat: num
   { code: 'LIPE', name: 'Bologna', lon: 11.29, lat: 44.53, minZoom: 5.8 },
   { code: 'LIMF', name: 'Turin', lon: 7.65, lat: 45.2, minZoom: 5.6 },
   { code: 'LFMN', name: 'Nice', lon: 7.21, lat: 43.66, minZoom: 5.3 },
+  { code: 'LFML', name: 'Marseille', lon: 5.21, lat: 43.44, minZoom: 5.4 },
+  { code: 'LFBO', name: 'Toulouse', lon: 1.36, lat: 43.63, minZoom: 5.4 },
+  { code: 'LEMD', name: 'Madrid', lon: -3.57, lat: 40.47, minZoom: 4.6 },
   { code: 'LFLL', name: 'Lyon', lon: 5.09, lat: 45.73, minZoom: 5.2 },
   { code: 'LFST', name: 'Strasbourg', lon: 7.63, lat: 48.54, minZoom: 5.6 },
   { code: 'UBBB', name: 'Baku', lon: 50.05, lat: 40.47, minZoom: 3.6 },
@@ -267,7 +270,8 @@ const CORRIDORS: Record<string, LonLat[]> = {
   'ist-mxp': stitchFlight([ll('istanbul'), pt(42.1, 22.8), pt(44.3, 15.6), ll('milan')]),
   'mxp-vce': densifyRail([ll('milan'), pt(45.54, 10.21), pt(45.44, 10.99), pt(45.41, 11.88), ll('venice')], 10),
   'vce-fco': densifyRail([ll('venice'), pt(44.49, 11.34), pt(43.77, 11.25), pt(42.75, 12.11), ll('rome')], 12),
-  'fco-cdg': stitchFlight([ll('rome'), pt(44.4, 8.9), pt(46.2, 6.1), ll('paris')]),
+  'fco-bcn': stitchFlight([ll('rome'), pt(41.55, 8.85), pt(41.35, 5.45), ll('barcelona')]),
+  'bcn-cdg': stitchFlight([ll('barcelona'), pt(43.65, 2.2), pt(46.25, 2.3), ll('paris')]),
   'cdg-bsl': densifyRail([ll('paris'), pt(48.3, 4.1), pt(47.32, 5.04), pt(47.64, 6.86), ll('basel')], 10),
   'bsl-zrh': densifyRail([ll('basel'), pt(47.48, 8.05), ll('zurich')], 6),
   'zrh-lbr': densifyRail([ll('zurich'), pt(47.05, 8.31), pt(46.69, 7.86), ll('lauterbrunnen')], 5),
@@ -485,6 +489,8 @@ export class JourneyMap {
       case 'venice':
       case 'rome':
         return 'it';
+      case 'barcelona':
+        return 'es';
       case 'paris':
         return 'fr';
       default:
@@ -1002,11 +1008,12 @@ export class JourneyMap {
     }
 
     // Traveled legs
-    const returning = this.activeIdx >= 9;
+    const returnStart = LEGS.length - 2;
+    const returning = this.activeIdx >= returnStart;
     for (let i = 0; i < this.paths.length; i++) {
       if (i >= this.activeIdx) continue;
       const isPlane = LEGS[i].mode === 'plane';
-      const alpha = this.activeIdx >= LEGS.length ? 0.86 : returning && i < 9 ? 0.3 : 0.62;
+      const alpha = this.activeIdx >= LEGS.length ? 0.86 : returning && i < returnStart ? 0.3 : 0.62;
       ctx.save();
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
@@ -1077,7 +1084,7 @@ export class JourneyMap {
         c.id === activeFrom ||
         c.id === activeTo ||
         (this.camZoom >= 5.3 && !c.hub) ||
-        (this.inOverview() && (c.id === 'almaty' || c.id === 'paris' || c.id === 'rome')),
+        (this.inOverview() && (c.id === 'almaty' || c.id === 'barcelona' || c.id === 'paris' || c.id === 'rome')),
     );
 
     // Prioritize active endpoints first

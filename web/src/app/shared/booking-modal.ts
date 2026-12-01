@@ -60,11 +60,20 @@ import { TOUR_WAVES, WHATSAPP_TOURS, whatsappLink } from '../data/tour';
               <label>
                 {{ i18n.t('Ыңғайлы тур күндері', 'Удобные даты тура') }}
                 <select formControlName="waveId">
-                  @for (w of waves; track w.id) {
-                    <option [value]="w.id">
-                      {{ i18n.pick(w.dates) }} — {{ w.price }}
-                    </option>
-                  }
+                  <optgroup [label]="i18n.t('Жаз 2027 (+ Барселона)', 'Лето 2027 (+ Барселона)')">
+                    @for (w of summerWaves; track w.id) {
+                      <option [value]="w.id">
+                        {{ i18n.pick(w.dates) }} · {{ i18n.pick(w.duration) }}
+                      </option>
+                    }
+                  </optgroup>
+                  <optgroup [label]="i18n.t('Қыс–Көктем', 'Зима–Весна')">
+                    @for (w of winterSpringWaves; track w.id) {
+                      <option [value]="w.id">
+                        {{ i18n.pick(w.dates) }} — {{ i18n.pick(w.price) }}
+                      </option>
+                    }
+                  </optgroup>
                   <option value="help">{{ i18n.t('Күн таңдауға көмектесіңізші', 'Помогите выбрать даты') }}</option>
                 </select>
               </label>
@@ -278,6 +287,8 @@ export class BookingModal {
   private readonly dlg = viewChild<ElementRef<HTMLDialogElement>>('dlg');
 
   readonly waves = TOUR_WAVES;
+  readonly summerWaves = TOUR_WAVES.filter((w) => w.season === 'summer-2027');
+  readonly winterSpringWaves = TOUR_WAVES.filter((w) => w.season === 'winter-spring');
   readonly sent = signal(false);
   readonly err = signal('');
   readonly submittedName = signal('');
@@ -362,6 +373,7 @@ export class BookingModal {
     if (!found) {
       return lang === 'kk' ? 'Күн таңдауға көмектесіңізші' : 'Помогите выбрать даты';
     }
-    return `${found.dates[lang]} (${found.price})`;
+    const meta = found.season === 'summer-2027' ? found.tag[lang] : found.price[lang];
+    return `${found.dates[lang]} (${meta})`;
   }
 }

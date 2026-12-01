@@ -135,6 +135,10 @@
   background: linear-gradient(90deg, #16a34a 0 33.3%, #ffffff 33.3% 66.6%, #dc2626 66.6% 100%);
 }
 
+.flag-svg[data-cc='es'] {
+  background: linear-gradient(180deg, #dc2626 0 25%, #facc15 25% 75%, #dc2626 75% 100%);
+}
+
 .flag-svg[data-cc='fr'] {
   background: linear-gradient(90deg, #1d4ed8 0 33.3%, #ffffff 33.3% 66.6%, #dc2626 66.6% 100%);
 }
