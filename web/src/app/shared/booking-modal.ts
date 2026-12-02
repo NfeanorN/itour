@@ -60,7 +60,7 @@ import { TOUR_WAVES, WHATSAPP_TOURS, whatsappLink } from '../data/tour';
               <label>
                 {{ i18n.t('Ыңғайлы тур күндері', 'Удобные даты тура') }}
                 <select formControlName="waveId">
-                  <optgroup [label]="i18n.t('Жаз 2027 (+ Барселона)', 'Лето 2027 (+ Барселона)')">
+                  <optgroup [label]="i18n.t('Жаз 2027', 'Лето 2027')">
                     @for (w of summerWaves; track w.id) {
                       <option [value]="w.id">
                         {{ i18n.pick(w.dates) }} · {{ i18n.pick(w.duration) }}

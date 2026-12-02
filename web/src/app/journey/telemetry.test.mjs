@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import test from 'node:test';
 import {
@@ -119,12 +119,27 @@ test('ARALA bilingual Classic Eurotour data has Summer 2027 + Barcelona and comp
   assert.equal(INCLUDED.length, 7);
   assert.equal(EXCLUDED.length, 6);
   assert.equal(ADVANTAGES.length, 6);
+  assert.ok(ADVANTAGES.some((a) => a.title.kk.includes('5 ел')));
   assert.equal(MOMENTS.length, 8);
   assert.equal(CHAPTERS.length, 7);
   assert.ok(CHAPTERS.some((c) => c.id === 'barcelona' && c.countryKey === 'spain'));
   assert.equal(LEGS.length, 12);
   assert.ok(LEGS.some((l) => l.id === 'fco-bcn' && l.from === 'rome' && l.to === 'barcelona'));
   assert.ok(LEGS.some((l) => l.id === 'bcn-cdg' && l.from === 'barcelona' && l.to === 'paris'));
+
+  const tourSrc = readFileSync(resolve(import.meta.dirname, '..', 'data', 'tour.ts'), 'utf8');
+  for (const stalePhoto of [
+    'photo-1513581166391-887a96ddeafd',
+    'photo-1533777857889-4be7c70b33f7',
+    'photo-1414235077428-338989a2e8c0',
+    'photo-1517248135467-4c7edcad34c4',
+    'photo-1528722828814-77b9b83aafb2',
+    'photo-1467269204594-9661b134dd2b',
+    'photo-1416453072034-c8dbfa2856b5',
+  ]) {
+    assert.ok(!tourSrc.includes(stalePhoto), `stale photo ${stalePhoto} still in tour.ts`);
+  }
+  assert.ok(!/Жаңадан қосылды|Новинка|\+ Барселона/.test(tourSrc), 'no новинка / + Барселона labels allowed in tour.ts');
 
   for (const item of [...INCLUDED, ...EXCLUDED]) {
     assert.ok(item.kk.trim().length > 0 && item.ru.trim().length > 0);
@@ -157,12 +172,20 @@ test('map uses preloaded local 50m vector canvas (zero external tiles), Kazakh-n
   const modalSrc = readFileSync(resolve(import.meta.dirname, '..', 'shared', 'booking-modal.ts'), 'utf8');
   assert.ok(modalSrc.includes('overflow-y: auto'), 'booking modal sheet must scroll vertically on short viewports');
   assert.ok(modalSrc.includes('window.open(url'), 'booking modal must open WhatsApp directly on submit');
+  assert.ok(!modalSrc.includes('+ Барселона'), 'booking modal optgroup must not show + Барселона');
 
   const homeTs = readFileSync(resolve(import.meta.dirname, '..', 'pages', 'home.ts'), 'utf8');
   assert.ok(homeTs.includes('window.open(url'), 'inline booking form must open WhatsApp directly on submit');
 
   const homeHtml = readFileSync(resolve(import.meta.dirname, '..', 'pages', 'home.html'), 'utf8');
   assert.ok(!homeHtml.includes('app-hotel-showcase'), 'exaggerated hotel showcase must be removed');
+  assert.ok(!homeHtml.includes('bento-details'), 'redundant bento-details block must be removed');
+  assert.ok(!/Жаңадан қосылды|Новинка|\+ Барселона/.test(homeHtml), 'no новинка / + Барселона badges in home.html');
+  assert.ok(homeHtml.includes('5 ел · 9 қала') && homeHtml.includes('ВАТИКАН'), 'home.html must reflect 5 countries incl. Vatican');
+
+  const stylesSrc = readFileSync(resolve(import.meta.dirname, '..', '..', '..', 'src', 'styles.scss'), 'utf8');
+  assert.ok(!stylesSrc.includes('.reveal'), 'scroll sections must render immediately without .reveal opacity hiding');
+  assert.equal(existsSync(resolve(import.meta.dirname, '..', 'core', 'reveal.ts')), false, 'reveal.ts must be deleted');
 
   const mapSrc = readFileSync(resolve(import.meta.dirname, 'journey-map.ts'), 'utf8');
   assert.ok(mapSrc.includes('/data/eurasia-map.json'), 'map must preload local vector JSON');

@@ -2,7 +2,12 @@
   <div class="wrap">
     <header class="sec-head">
       <p class="sec-kicker">
-        {{ i18n.t('Интерактивті маршрут · Жанды телеметрия', 'Интерактивный маршрут · Живая телеметрия') }}
+        {{
+          i18n.t(
+            'Интерактивті маршрут · Жанды телеметрия',
+            'Интерактивный маршрут · Живая телеметрия'
+          )
+        }}
       </p>
       <h2 class="sec-title">
         {{ i18n.t('Бүкіл Еуротур —', 'Весь Евротур —') }}
@@ -53,7 +58,11 @@
           <div class="endpoint">
             <div class="code-row">
               <span class="code">{{ fromCity().code }}</span>
-              <span class="flag-svg" [attr.data-cc]="countryIso(fromCity().id)" aria-hidden="true"></span>
+              <span
+                class="flag-svg"
+                [attr.data-cc]="countryIso(fromCity().id)"
+                aria-hidden="true"
+              ></span>
             </div>
             <span class="place">{{ i18n.pick(fromCity().name) }}</span>
             <span class="sub">{{ fromCity().airport }}</span>
@@ -80,7 +89,11 @@
 
           <div class="endpoint endpoint--right">
             <div class="code-row">
-              <span class="flag-svg" [attr.data-cc]="countryIso(toCity().id)" aria-hidden="true"></span>
+              <span
+                class="flag-svg"
+                [attr.data-cc]="countryIso(toCity().id)"
+                aria-hidden="true"
+              ></span>
               <span class="code">{{ toCity().code }}</span>
             </div>
             <span class="place">{{ i18n.pick(toCity().name) }}</span>
@@ -102,13 +115,22 @@
           #canvas
           class="map-canvas"
           role="img"
-          [attr.aria-label]="i18n.t('ARALA Еуротур маршрутының векторлық картасы', 'Векторная карта маршрута Евротура ARALA')"
+          [attr.aria-label]="
+            i18n.t(
+              'ARALA Еуротур маршрутының векторлық картасы',
+              'Векторная карта маршрута Евротура ARALA'
+            )
+          "
         ></canvas>
         <div class="vignette" aria-hidden="true"></div>
 
         <div class="zoom-controls" aria-label="Масштаб">
-          <button type="button" (click)="nudgeZoom(0.65)" aria-label="Жақындату / Приблизить">+</button>
-          <button type="button" (click)="nudgeZoom(-0.65)" aria-label="Алыстату / Отдалить">−</button>
+          <button type="button" (click)="nudgeZoom(0.65)" aria-label="Жақындату / Приблизить">
+            +
+          </button>
+          <button type="button" (click)="nudgeZoom(-0.65)" aria-label="Алыстату / Отдалить">
+            −
+          </button>
         </div>
 
         <div class="story-chip">
@@ -122,7 +144,9 @@
           <div class="metric">
             <span class="m-label">{{ i18n.t('КЕЗЕҢ ҚАШЫҚТЫҒЫ', 'ДИСТАНЦИЯ ЭТАПА') }}</span>
             <strong class="m-val">{{ formatNum(distanceKm()) }} <small>км</small></strong>
-            <span class="m-sub">{{ i18n.t('Барлығы:', 'Всего:') }} {{ formatNum(totalTraveledKm()) }} км</span>
+            <span class="m-sub"
+              >{{ i18n.t('Барлығы:', 'Всего:') }} {{ formatNum(totalTraveledKm()) }} км</span
+            >
           </div>
           <div class="metric">
             <span class="m-label">
@@ -133,7 +157,9 @@
               }}
             </span>
             <strong class="m-val">{{ formatNum(altitudeM()) }} <small>м</small></strong>
-            <span class="m-sub">{{ i18n.t('Ең биік:', 'Пик:') }} {{ formatNum(currentLeg().maxAltitudeM) }} м</span>
+            <span class="m-sub"
+              >{{ i18n.t('Ең биік:', 'Пик:') }} {{ formatNum(currentLeg().maxAltitudeM) }} м</span
+            >
           </div>
           <div class="metric">
             <span class="m-label">{{ i18n.t('ЖЫЛДАМДЫҚ', 'СКОРОСТЬ') }}</span>
@@ -141,7 +167,8 @@
               {{ formatNum(speedKmh()) }} <small>{{ i18n.t('км/сағ', 'км/ч') }}</small>
             </strong>
             <span class="m-sub">
-              {{ i18n.t('Макс:', 'Макс:') }} {{ formatNum(currentLeg().maxSpeedKmh) }} {{ i18n.t('км/сағ', 'км/ч') }}
+              {{ i18n.t('Макс:', 'Макс:') }} {{ formatNum(currentLeg().maxSpeedKmh) }}
+              {{ i18n.t('км/сағ', 'км/ч') }}
             </span>
           </div>
           <div class="metric">

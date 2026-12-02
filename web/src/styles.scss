@@ -112,7 +112,7 @@ a {
 }
 
 .sec {
-  padding: 56px 0;
+  padding: 42px 0;
 }
 
 .sec-head {
@@ -250,35 +250,16 @@ a {
   font-size: 13.5px;
 }
 
-.reveal {
-  opacity: 0;
-  transform: translate3d(0, 26px, 0);
-  transition:
-    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
-
-.reveal.is-in {
-  opacity: 1;
-  transform: none;
-}
-
 @media (max-width: 720px) {
   .wrap {
     padding: 0 16px;
   }
   .sec {
-    padding: 38px 0;
+    padding: 30px 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
   .btn {
     transition: none;
   }

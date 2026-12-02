@@ -1,7 +1,6 @@
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { I18nService } from '../core/i18n';
-import { Reveal } from '../core/reveal';
 import {
   ADVANTAGES,
   CHAPTERS,
@@ -34,7 +33,6 @@ import { MomentsGallery } from '../shared/moments-gallery';
     CityChapter,
     BookingModal,
     MomentsGallery,
-    Reveal,
   ],
   templateUrl: './home.html',
   styleUrl: './home.scss',
@@ -80,8 +78,8 @@ export class Home {
     whatsappLink(
       WHATSAPP_TOURS,
       this.i18n.t(
-        'Сәлеметсіз бе! ARALA Классикалық Еуротуры (Италия, Испания, Франция, Швейцария) қызықтырады.',
-        'Здравствуйте! Интересует Классический Евротур ARALA (Италия, Испания, Франция, Швейцария).',
+        'Сәлеметсіз бе! ARALA Классикалық Еуротуры (Италия, Ватикан, Испания, Франция, Швейцария) қызықтырады.',
+        'Здравствуйте! Интересует Классический Евротур ARALA (Италия, Ватикан, Испания, Франция, Швейцария).',
       ),
     ),
   );

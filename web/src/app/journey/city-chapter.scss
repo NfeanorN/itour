@@ -1,12 +1,12 @@
 .chapter {
-  padding: 36px 0;
+  padding: 26px 0;
   border-top: 1px solid var(--border);
   scroll-margin-top: 90px;
 }
 
 .chapter--featured {
-  margin: 18px 0;
-  padding: 36px 32px;
+  margin: 14px 0;
+  padding: 28px 26px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--r-xl);
   background:
@@ -18,11 +18,7 @@
 }
 
 .head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
 .head-copy {
