@@ -90,9 +90,9 @@ import { AralaLogo } from '../shared/arala-logo';
       position: fixed;
       inset: 0 0 auto;
       z-index: 60;
-      background: rgba(250, 249, 246, 0.88);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: saturate(1.4) blur(14px);
-      border-bottom: 1px solid transparent;
+      border-bottom: 1px solid var(--border);
       transition:
         border-color 0.2s ease,
         box-shadow 0.2s ease,
@@ -100,13 +100,13 @@ import { AralaLogo } from '../shared/arala-logo';
     }
 
     .nav--scrolled {
-      background: rgba(250, 249, 246, 0.95);
-      border-bottom-color: var(--border);
-      box-shadow: 0 6px 24px rgba(11, 19, 36, 0.05);
+      background: rgba(255, 255, 255, 0.98);
+      border-bottom-color: var(--border-strong);
+      box-shadow: 0 6px 20px rgba(17, 18, 22, 0.06);
     }
 
     .bar {
-      height: 74px;
+      height: 68px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -147,14 +147,14 @@ import { AralaLogo } from '../shared/arala-logo';
     .lang-switch {
       display: inline-flex;
       padding: 3px;
-      border-radius: var(--r-pill);
+      border-radius: var(--r-sm);
       background: var(--surface-soft);
       border: 1px solid var(--border);
     }
 
     .lang-switch button {
       border: 0;
-      border-radius: var(--r-pill);
+      border-radius: 6px;
       padding: 5px 10px;
       background: transparent;
       color: var(--text-subtle);

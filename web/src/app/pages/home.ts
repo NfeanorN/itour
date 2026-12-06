@@ -7,7 +7,6 @@ import {
   EXCLUDED,
   FOUNDERS,
   HERO_IMAGE,
-  HERO_SECONDARY_IMAGE,
   INCLUDED,
   INSTAGRAM,
   MOMENTS,
@@ -43,7 +42,6 @@ export class Home {
   private readonly bookingModal = viewChild<BookingModal>(BookingModal);
 
   readonly heroImage = HERO_IMAGE;
-  readonly heroSecondary = HERO_SECONDARY_IMAGE;
   readonly routeSummary = ROUTE_SUMMARY;
   readonly waves = TOUR_WAVES;
   readonly summerWaves = TOUR_WAVES.filter((w) => w.season === 'summer-2027');

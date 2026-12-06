@@ -1,84 +1,62 @@
-<section class="hero-wrap" id="top">
-  <div class="wrap">
-    <div class="hero">
-      <div class="hero-copy">
-        <span class="country-pill">
-          {{
-            i18n.t(
-              '🇮🇹 ИТАЛИЯ · 🇻🇦 ВАТИКАН · 🇪🇸 ИСПАНИЯ · 🇫🇷 ФРАНЦИЯ · 🇨🇭 ШВЕЙЦАРИЯ',
-              '🇮🇹 ИТАЛИЯ · 🇻🇦 ВАТИКАН · 🇪🇸 ИСПАНИЯ · 🇫🇷 ФРАНЦИЯ · 🇨🇭 ШВЕЙЦАРИЯ'
-            )
-          }}
+<section class="hero-band" id="top">
+  <img
+    class="hero-bg"
+    [src]="heroImage"
+    [alt]="i18n.t('Швейцария Альпі таулары және Лаутербруннен алқабы', 'Швейцарские Альпы и долина Лаутербруннен')"
+    referrerpolicy="no-referrer"
+  />
+  <div class="hero-scrim" aria-hidden="true"></div>
+
+  <div class="wrap hero-inner">
+    <div class="hero-main">
+      <div class="hero-top-line">
+        <span class="country-tag">
+          🇮🇹 ИТАЛИЯ · 🇻🇦 ВАТИКАН · 🇪🇸 ИСПАНИЯ · 🇫🇷 ФРАНЦИЯ · 🇨🇭 ШВЕЙЦАРИЯ
         </span>
-        <h1>
-          @if (i18n.lang() === 'kk') {
-            Арманыңыздағы<br />
-            <em>Еуропа саяхаты</em> — бір сапарда
-          } @else {
-            Путешествие мечты<br />
-            <em>по Европе</em> за одну поездку
-          }
-        </h1>
-        <p class="hero-lead">
-          {{
-            i18n.t(
-              'Милан, Венеция, Рим және Ватикан, Барселона, Париж, Базель, Цюрих және Швейцария Альпісі: Лаутербруннен мен биік таулы Мюррен.',
-              'Милан, Венеция, Рим и Ватикан, Барселона, Париж, Базель, Цюрих и Швейцарские Альпы: Лаутербруннен и высокогорный Мюррен.'
-            )
-          }}
-        </p>
-
-        <div class="hero-badges">
-          <span>{{ i18n.t('9–11 күн', '9–11 дней') }}</span>
-          <span>{{ i18n.t('Авторлық топ', 'Авторская группа') }}</span>
-          <span class="badge-gold">
-            {{ i18n.t('1 190 000 ₸ бастап / 1 адам', 'от 1 190 000 ₸ / чел.') }}
-          </span>
-          <span>{{ i18n.t('✈ Ұшақ + виза кіреді', '✈ Перелёты + виза включены') }}</span>
-        </div>
-
-        <div class="hero-actions">
-          <button type="button" class="btn btn--gold" (click)="openBooking()">
-            {{ i18n.t('Орын брондау', 'Забронировать место') }}
-          </button>
-          <a href="#route" class="btn btn--ghost-light">
-            {{ i18n.t('Маршрутты көру', 'Смотреть маршрут') }}
-          </a>
-        </div>
-
-        <p class="hero-note">
-          {{
-            i18n.t(
-              '200+ бақытты турист · 100+ виза · Ернұр мен Қайрат 24/7 қасыңызда',
-              '200+ счастливых туристов · 100+ виз · Турлидеры Ернұр и Қайрат рядом 24/7'
-            )
-          }}
-        </p>
+        <span class="city-count">{{ i18n.t('5 ел · 9 қала', '5 стран · 9 городов') }}</span>
       </div>
 
-      <div class="hero-visual">
-        <div class="hero-frame">
-          <img
-            [src]="heroImage"
-            [alt]="i18n.t('Швейцария Альпі таулары және Лаутербруннен алқабы', 'Швейцарские Альпы и долина Лаутербруннен')"
-            referrerpolicy="no-referrer"
-          />
-          <div class="hero-frame-tag">
-            <span>{{ i18n.t('Турдың ерекше бөлігі', 'Особенная часть тура') }}</span>
-            <strong>{{ i18n.t('Швейцария Альпісі · 1 650 м', 'Швейцарские Альпы · 1 650 м') }}</strong>
-          </div>
-        </div>
-        <div class="hero-float">
-          <img
-            [src]="heroSecondary"
-            [alt]="i18n.t('Париж, Эйфель мұнарасы', 'Париж, Эйфелева башня')"
-            referrerpolicy="no-referrer"
-          />
-          <div>
-            <strong>{{ i18n.t('5 ел · 9 қала', '5 стран · 9 городов') }}</strong>
-            <span>{{ i18n.t('Алматыдан ұшу', 'Вылет из Алматы') }}</span>
-          </div>
-        </div>
+      <h1>
+        @if (i18n.lang() === 'kk') {
+          Еуропаға авторлық сапар —<br />
+          <em>бір саяхатта 5 ел</em>
+        } @else {
+          Авторский тур по Европе —<br />
+          <em>5 стран в одной поездке</em>
+        }
+      </h1>
+
+      <p class="hero-lead">
+        {{
+          i18n.t(
+            'Алматыдан ұшу: Милан, Венеция, Рим және Ватикан, Барселона, Париж, Базель, Цюрих және 1 650 м биіктіктегі Мюррен. Ұшақ билеттері, 3–4★ қонақ үйлер және визалық көмек кіреді.',
+            'Вылет из Алматы: Милан, Венеция, Рим и Ватикан, Барселона, Париж, Базель, Цюрих и высокогорный Мюррен на 1 650 м. Перелёты, отели 3–4★ и визовое сопровождение включены.'
+          )
+        }}
+      </p>
+
+      <div class="hero-actions">
+        <button type="button" class="btn btn--primary" (click)="openBooking()">
+          {{ i18n.t('Орын брондау · 1 190 000 ₸ бастап', 'Забронировать · от 1 190 000 ₸') }}
+        </button>
+        <a href="#route" class="btn btn--ghost-light">
+          {{ i18n.t('Маршрут картасы', 'Карта маршрута') }}
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-strip" [attr.aria-label]="i18n.t('Қыс–Көктем негізгі күндері', 'Основные заезды Зима–Весна')">
+      <div class="strip-head">
+        <span class="strip-badge">{{ i18n.t('Қыс–Көктем · Акцент', 'Зима–Весна · Акцент') }}</span>
+        <strong>{{ i18n.t('1 190 000 ₸ бастап / 1 адам', 'от 1 190 000 ₸ / чел.') }}</strong>
+      </div>
+      <div class="strip-waves">
+        @for (w of winterSpringWaves; track w.id) {
+          <button type="button" class="strip-btn" (click)="openBooking(w)">
+            <span>{{ i18n.pick(w.dates) }}</span>
+            <strong>{{ i18n.pick(w.price) }} →</strong>
+          </button>
+        }
       </div>
     </div>
   </div>
@@ -91,14 +69,14 @@
         {{ i18n.t('Күндер мен бағасы · Классикалық Еуротур', 'Даты и стоимость · Классический Евротур') }}
       </p>
       <h2 class="sec-title">
-        {{ i18n.t('Сапарға ыңғайлы', 'Выберите удобные даты') }}
-        <em>{{ i18n.t('күндерді таңдаңыз', 'поездки') }}</em>
+        {{ i18n.t('Қыс–Көктем:', 'Зима–Весна:') }}
+        <em>{{ i18n.t('1 190 000 ₸ бастап', 'от 1 190 000 ₸') }}</em>
       </h2>
       <p class="sec-lead">
         {{
           i18n.t(
-            'Баға 1 адамға көрсетілген — ұшақ, 3–4★ қонақ үйлер, трансфер және виза көмегі кіреді.',
-            'Цена указана за 1 человека — перелёты, отели 3–4★, трансферы и визовое сопровождение включены.'
+            'Баға 1 адамға көрсетілген — ұшақ, 3–4★ қонақ үйлер, Еуропа ішіндегі қалалар арасындағы трансферлер және виза көмегі кіреді.',
+            'Цена указана за 1 человека — перелёты, отели 3–4★, переезды между городами внутри Европы и визовая поддержка включены.'
           )
         }}
       </p>
@@ -106,34 +84,14 @@
 
     <div class="season-block">
       <div class="season-head">
-        <h3>{{ i18n.t('Жаз 2027', 'Лето 2027') }}</h3>
-        <span class="season-pill">{{ i18n.t('Маусым – Тамыз', 'Июнь – Август') }}</span>
-      </div>
-      <div class="waves">
-        @for (w of summerWaves; track w.id) {
-          <button type="button" class="wave-card wave-card--summer" (click)="openBooking(w)">
-            <div class="wave-top">
-              <span class="wave-tag">{{ i18n.pick(w.tag) }}</span>
-              <span class="wave-dur">{{ i18n.pick(w.duration) }}</span>
-            </div>
-            <strong class="wave-dates">{{ i18n.pick(w.dates) }}</strong>
-            <div class="wave-bottom">
-              <span class="wave-price wave-price--ask">{{ i18n.pick(w.price) }}</span>
-              <span class="wave-cta">{{ i18n.t('Таңдау →', 'Выбрать →') }}</span>
-            </div>
-          </button>
-        }
-      </div>
-    </div>
-
-    <div class="season-block">
-      <div class="season-head">
         <h3>{{ i18n.t('Қыс–Көктем', 'Зима–Весна') }}</h3>
-        <span class="season-pill">{{ i18n.t('1 190 000 ₸ бастап', 'от 1 190 000 ₸') }}</span>
+        <span class="season-pill season-pill--accent">
+          {{ i18n.t('Негізгі маусым · 1 190 000 ₸ бастап', 'Главный сезон · от 1 190 000 ₸') }}
+        </span>
       </div>
       <div class="waves">
         @for (w of winterSpringWaves; track w.id) {
-          <button type="button" class="wave-card" (click)="openBooking(w)">
+          <button type="button" class="wave-card wave-card--primary" (click)="openBooking(w)">
             <div class="wave-top">
               <span class="wave-tag">{{ i18n.pick(w.tag) }}</span>
               <span class="wave-dur">{{ i18n.pick(w.duration) }}</span>
@@ -142,6 +100,28 @@
             <div class="wave-bottom">
               <span class="wave-price">{{ i18n.pick(w.price) }}</span>
               <span class="wave-cta">{{ i18n.t('Таңдау →', 'Выбрать →') }}</span>
+            </div>
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="season-block season-block--secondary">
+      <div class="season-head">
+        <h3>{{ i18n.t('Жаз 2027', 'Лето 2027') }}</h3>
+        <span class="season-pill">{{ i18n.t('Алдын ала жазылу · Маусым – Тамыз', 'Раннее бронирование · Июнь – Август') }}</span>
+      </div>
+      <div class="waves">
+        @for (w of summerWaves; track w.id) {
+          <button type="button" class="wave-card" (click)="openBooking(w)">
+            <div class="wave-top">
+              <span class="wave-tag">{{ i18n.pick(w.tag) }}</span>
+              <span class="wave-dur">{{ i18n.pick(w.duration) }}</span>
+            </div>
+            <strong class="wave-dates">{{ i18n.pick(w.dates) }}</strong>
+            <div class="wave-bottom">
+              <span class="wave-price wave-price--ask">{{ i18n.pick(w.price) }}</span>
+              <span class="wave-cta">{{ i18n.t('Білу →', 'Узнать →') }}</span>
             </div>
           </button>
         }
@@ -191,18 +171,16 @@
       </div>
     </header>
 
-    @for (ch of visibleChapters(); track ch.id) {
-      <app-city-chapter [chapter]="ch" />
+    @for (ch of visibleChapters(); track ch.id; let i = $index) {
+      <app-city-chapter [chapter]="ch" [index]="i + 1" />
     }
   </div>
 </section>
 
-<section class="sec sec--soft" id="moments">
+<section class="sec sec--dark" id="moments">
   <div class="wrap">
     <header class="sec-head">
-      <p class="sec-kicker">
-        {{ i18n.t('Шынайы эмоциялар', 'Живые эмоции') }}
-      </p>
+      <p class="sec-kicker">{{ i18n.t('Шынайы эмоциялар', 'Живые эмоции') }}</p>
       <h2 class="sec-title">
         {{ i18n.t('Туристеріміздің', 'Кадры наших туристов') }}
         <em>{{ i18n.t('сапардағы сәттері', 'из поездок') }}</em>
@@ -232,7 +210,7 @@
     </header>
 
     <div class="compare">
-      <article class="comp-card comp-card--in">
+      <article class="ledger ledger--in">
         <h3>{{ i18n.t('Бағаға кіреді', 'Включено в тур') }}</h3>
         <ul>
           @for (item of included; track item.ru) {
@@ -241,7 +219,7 @@
         </ul>
       </article>
 
-      <article class="comp-card comp-card--out">
+      <article class="ledger ledger--out">
         <h3>{{ i18n.t('Бағаға кірмейді', 'Не входит в стоимость') }}</h3>
         <ul>
           @for (item of excluded; track item.ru) {
@@ -253,45 +231,45 @@
   </div>
 </section>
 
-<section class="sec" id="why">
+<section class="sec sec--soft" id="why">
   <div class="wrap">
     <header class="sec-head">
-      <p class="sec-kicker">{{ i18n.t('ARALA-ны таңдаудың 6 себебі', '6 причин выбрать ARALA') }}</p>
+      <p class="sec-kicker">{{ i18n.t('ARALA командасы', 'Команда ARALA') }}</p>
       <h2 class="sec-title">
-        {{ i18n.t('Неліктен дәл біздің', 'Почему стоит поехать') }}
-        <em>{{ i18n.t('Еуротурды таңдау керек', 'именно с нами') }}</em>
+        {{ i18n.t('Неліктен дәл біздің', 'Почему выбирают') }}
+        <em>{{ i18n.t('Еуротур', 'ARALA Tours') }}</em>
       </h2>
     </header>
 
-    <div class="adv-grid">
-      @for (adv of advantages; track adv.num) {
-        <article class="adv-card">
-          <span class="adv-num">{{ adv.num }}</span>
-          <h3>{{ i18n.pick(adv.title) }}</h3>
-          <p>{{ i18n.pick(adv.text) }}</p>
-        </article>
-      }
-    </div>
-
-    <div class="founders">
-      <div class="founders-copy">
+    <div class="why-split">
+      <aside class="founders-panel">
         <p class="f-kicker">{{ i18n.pick(founders.role) }}</p>
         <h3>{{ i18n.pick(founders.names) }}</h3>
-        <p>{{ i18n.pick(founders.bio) }}</p>
-      </div>
-      <div class="founders-stats">
-        @for (s of founders.stats; track s.value) {
-          <div class="f-stat">
-            <strong>{{ s.value }}</strong>
-            <span>{{ i18n.pick(s.label) }}</span>
-          </div>
+        <p class="f-bio">{{ i18n.pick(founders.bio) }}</p>
+        <div class="founders-stats">
+          @for (s of founders.stats; track s.value) {
+            <div class="f-stat">
+              <strong>{{ s.value }}</strong>
+              <span>{{ i18n.pick(s.label) }}</span>
+            </div>
+          }
+        </div>
+      </aside>
+
+      <div class="manifesto">
+        @for (adv of advantages; track adv.num) {
+          <article class="adv-row">
+            <span class="adv-num">{{ adv.num }}</span>
+            <h3>{{ i18n.pick(adv.title) }}</h3>
+            <p>{{ i18n.pick(adv.text) }}</p>
+          </article>
         }
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec sec--soft" id="more">
+<section class="sec" id="more">
   <div class="wrap">
     <header class="sec-head">
       <p class="sec-kicker">{{ i18n.t('Сондай-ақ ARALA-да', 'Также в ARALA') }}</p>
@@ -320,14 +298,14 @@
   </div>
 </section>
 
-<section class="sec" id="book">
+<section class="sec sec--soft" id="book">
   <div class="wrap">
     <div class="book-box">
       <div class="book-copy">
         <p class="sec-kicker">{{ i18n.t('Топқа жазылу', 'Запись в группу') }}</p>
         <h2 class="sec-title">
-          {{ i18n.t('Еуропаны мүлдем басқа қырынан', 'Готовы увидеть Европу') }}
-          <em>{{ i18n.t('көруге дайынсыз ба?', 'по-настоящему?') }}</em>
+          {{ i18n.t('Еуропаны бірге көруге', 'Готовы к поездке') }}
+          <em>{{ i18n.t('дайынсыз ба?', 'с ARALA?') }}</em>
         </h2>
         <p class="book-lead">
           {{
@@ -387,17 +365,17 @@
             <label>
               {{ i18n.t('Классикалық Еуротур күндері', 'Даты Классического Евротура') }}
               <select formControlName="waveId">
+                <optgroup [label]="i18n.t('Қыс–Көктем · 1 190 000 ₸ бастап', 'Зима–Весна · от 1 190 000 ₸')">
+                  @for (w of winterSpringWaves; track w.id) {
+                    <option [value]="w.id">
+                      {{ i18n.pick(w.dates) }} — {{ i18n.pick(w.price) }}
+                    </option>
+                  }
+                </optgroup>
                 <optgroup [label]="i18n.t('Жаз 2027', 'Лето 2027')">
                   @for (w of summerWaves; track w.id) {
                     <option [value]="w.id">
                       {{ i18n.pick(w.dates) }} · {{ i18n.pick(w.duration) }}
-                    </option>
-                  }
-                </optgroup>
-                <optgroup [label]="i18n.t('Қыс–Көктем', 'Зима–Весна')">
-                  @for (w of winterSpringWaves; track w.id) {
-                    <option [value]="w.id">
-                      {{ i18n.pick(w.dates) }} — {{ i18n.pick(w.price) }}
                     </option>
                   }
                 </optgroup>

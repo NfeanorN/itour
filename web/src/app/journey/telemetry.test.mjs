@@ -101,8 +101,10 @@ test('statusForPhase supports both Kazakh (default) and Russian status labels', 
   assert.equal(statusForPhase(0.97, 'plane', false, 'ru').tone, 'arrived');
 });
 
-test('ARALA bilingual Classic Eurotour data has Summer 2027 + Barcelona and complete kk & ru pairs', () => {
+test('ARALA bilingual Classic Eurotour data prioritizes Winter-Spring, clarifies intra-Europe transfers, and has complete kk & ru pairs', () => {
   assert.equal(TOUR_WAVES.length, 8);
+  assert.equal(TOUR_WAVES[0].season, 'winter-spring');
+  assert.equal(TOUR_WAVES[0].price.kk, '1 190 000 ₸');
   const summer = TOUR_WAVES.filter((w) => w.season === 'summer-2027');
   const winterSpring = TOUR_WAVES.filter((w) => w.season === 'winter-spring');
   assert.equal(summer.length, 4);
@@ -117,6 +119,8 @@ test('ARALA bilingual Classic Eurotour data has Summer 2027 + Barcelona and comp
   assert.equal(winterSpring[3].price.ru, '1 250 000 ₸');
 
   assert.equal(INCLUDED.length, 7);
+  assert.ok(INCLUDED[1].kk.includes('Еуропа ішіндегі'), 'must clarify intra-Europe transfers');
+  assert.ok(INCLUDED[1].ru.includes('внутри Европы'), 'must clarify intra-Europe transfers in ru');
   assert.equal(EXCLUDED.length, 6);
   assert.equal(ADVANTAGES.length, 6);
   assert.ok(ADVANTAGES.some((a) => a.title.kk.includes('5 ел')));
@@ -156,9 +160,15 @@ test('map uses preloaded local 50m vector canvas (zero external tiles), Kazakh-n
   const indexHtml = readFileSync(resolve(import.meta.dirname, '..', '..', '..', 'src', 'index.html'), 'utf8');
   assert.ok(indexHtml.includes('Golos+Text'), 'must load Kazakh-native Golos Text');
   assert.ok(indexHtml.includes('IBM+Plex+Mono'), 'must load Kazakh-native IBM Plex Mono');
-  assert.ok(indexHtml.includes('Lora'), 'must load Kazakh-native Lora serif');
+  assert.ok(!indexHtml.includes('Lora'), 'must not load Lora (switched to Swiss-Alpine palette)');
+  assert.ok(!indexHtml.includes('favicon.svg'), 'must not reference removed favicon.svg');
   assert.ok(!indexHtml.includes('Manrope'), 'must not use Manrope (missing Kazakh glyphs)');
   assert.ok(!indexHtml.includes('JetBrains+Mono'), 'must not use JetBrains Mono (missing Kazakh glyphs)');
+
+  assert.ok(existsSync(resolve(import.meta.dirname, '..', '..', '..', 'public', 'media', 'arala-mark.png')));
+  assert.ok(existsSync(resolve(import.meta.dirname, '..', '..', '..', 'public', 'media', 'arala-logo.jpg')));
+  const logoSrc = readFileSync(resolve(import.meta.dirname, '..', 'shared', 'arala-logo.ts'), 'utf8');
+  assert.ok(logoSrc.includes('/media/arala-mark.png') && logoSrc.includes('/media/arala-logo.jpg'));
 
   const vectorData = JSON.parse(
     readFileSync(resolve(import.meta.dirname, '..', '..', '..', 'public', 'data', 'eurasia-map.json'), 'utf8'),
@@ -182,6 +192,14 @@ test('map uses preloaded local 50m vector canvas (zero external tiles), Kazakh-n
   assert.ok(!homeHtml.includes('bento-details'), 'redundant bento-details block must be removed');
   assert.ok(!/Жаңадан қосылды|Новинка|\+ Барселона/.test(homeHtml), 'no новинка / + Барселона badges in home.html');
   assert.ok(homeHtml.includes('5 ел · 9 қала') && homeHtml.includes('ВАТИКАН'), 'home.html must reflect 5 countries incl. Vatican');
+  assert.ok(
+    homeHtml.includes('Еуропа ішіндегі қалалар арасындағы трансферлер'),
+    'home.html must specify intra-Europe intercity transfers',
+  );
+  assert.ok(
+    homeHtml.indexOf('winterSpringWaves') < homeHtml.indexOf('summerWaves'),
+    'Winter-Spring section must appear before Summer 2027',
+  );
 
   const stylesSrc = readFileSync(resolve(import.meta.dirname, '..', '..', '..', 'src', 'styles.scss'), 'utf8');
   assert.ok(!stylesSrc.includes('.reveal'), 'scroll sections must render immediately without .reveal opacity hiding');

@@ -60,17 +60,17 @@ import { TOUR_WAVES, WHATSAPP_TOURS, whatsappLink } from '../data/tour';
               <label>
                 {{ i18n.t('Ыңғайлы тур күндері', 'Удобные даты тура') }}
                 <select formControlName="waveId">
+                  <optgroup [label]="i18n.t('Қыс–Көктем · 1 190 000 ₸ бастап', 'Зима–Весна · от 1 190 000 ₸')">
+                    @for (w of winterSpringWaves; track w.id) {
+                      <option [value]="w.id">
+                        {{ i18n.pick(w.dates) }} — {{ i18n.pick(w.price) }}
+                      </option>
+                    }
+                  </optgroup>
                   <optgroup [label]="i18n.t('Жаз 2027', 'Лето 2027')">
                     @for (w of summerWaves; track w.id) {
                       <option [value]="w.id">
                         {{ i18n.pick(w.dates) }} · {{ i18n.pick(w.duration) }}
-                      </option>
-                    }
-                  </optgroup>
-                  <optgroup [label]="i18n.t('Қыс–Көктем', 'Зима–Весна')">
-                    @for (w of winterSpringWaves; track w.id) {
-                      <option [value]="w.id">
-                        {{ i18n.pick(w.dates) }} — {{ i18n.pick(w.price) }}
                       </option>
                     }
                   </optgroup>
@@ -157,11 +157,12 @@ import { TOUR_WAVES, WHATSAPP_TOURS, whatsappLink } from '../data/tour';
 
     .kicker {
       margin: 0 0 4px;
+      font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--gold-deep);
+      color: var(--ruby);
     }
 
     h3 {

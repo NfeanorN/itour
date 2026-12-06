@@ -11,7 +11,7 @@ import { AralaLogo } from '../shared/arala-logo';
     <footer class="foot">
       <div class="wrap grid">
         <div class="col-brand">
-          <app-arala-logo variant="light" />
+          <app-arala-logo variant="full" />
           <p class="tag">
             {{
               i18n.t(
@@ -34,7 +34,7 @@ import { AralaLogo } from '../shared/arala-logo';
         <div class="col">
           <h4>{{ i18n.t('Бізбен байланысу', 'Связаться с нами') }}</h4>
           <a [href]="ig" target="_blank" rel="noreferrer">Instagram @arala.tours</a>
-          <a [href]="waTours()" target="_blank" rel="noreferrer" class="gold">
+          <a [href]="waTours()" target="_blank" rel="noreferrer" class="accent">
             {{ i18n.t('WhatsApp турлар · +7 706 608 9508', 'WhatsApp туры · +7 706 608 9508') }}
           </a>
           <a [href]="waVisa()" target="_blank" rel="noreferrer">
@@ -54,7 +54,7 @@ import { AralaLogo } from '../shared/arala-logo';
   `,
   styles: `
     .foot {
-      margin-top: 56px;
+      margin-top: 0;
       background: var(--ink-dark);
       color: var(--text-on-dark-muted);
       padding: 56px 0 36px;
@@ -103,13 +103,13 @@ import { AralaLogo } from '../shared/arala-logo';
       color: #ffffff;
     }
 
-    a.gold {
-      color: var(--gold);
+    a.accent {
+      color: #ff6b78;
       font-weight: 700;
     }
 
-    a.gold:hover {
-      color: var(--gold-hover);
+    a.accent:hover {
+      color: #ffffff;
     }
 
     .bottom {

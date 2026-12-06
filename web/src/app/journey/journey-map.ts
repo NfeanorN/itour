@@ -948,8 +948,8 @@ export class JourneyMap {
     const alpsR = Math.max(24, worldPx * 0.0052);
     if (alpsX > -alpsR && alpsX < w + alpsR && alpsY > -alpsR && alpsY < h + alpsR) {
       const aGrad = ctx.createRadialGradient(alpsX, alpsY, 2, alpsX, alpsY, alpsR);
-      aGrad.addColorStop(0, 'rgba(200, 168, 107, 0.14)');
-      aGrad.addColorStop(1, 'rgba(200, 168, 107, 0)');
+      aGrad.addColorStop(0, 'rgba(239, 35, 60, 0.14)');
+      aGrad.addColorStop(1, 'rgba(239, 35, 60, 0)');
       ctx.fillStyle = aGrad;
       ctx.beginPath();
       ctx.arc(alpsX, alpsY, alpsR, 0, Math.PI * 2);
@@ -1000,7 +1000,7 @@ export class JourneyMap {
     for (let i = 0; i < this.paths.length; i++) {
       const isPlane = LEGS[i].mode === 'plane';
       ctx.save();
-      ctx.strokeStyle = isPlane ? 'rgba(244, 63, 94, 0.18)' : 'rgba(229, 198, 135, 0.22)';
+      ctx.strokeStyle = isPlane ? 'rgba(239, 35, 60, 0.22)' : 'rgba(226, 232, 240, 0.24)';
       ctx.lineWidth = 1.3;
       if (isPlane) ctx.setLineDash([4, 6]);
       strokePath(this.paths[i]);
@@ -1013,14 +1013,14 @@ export class JourneyMap {
     for (let i = 0; i < this.paths.length; i++) {
       if (i >= this.activeIdx) continue;
       const isPlane = LEGS[i].mode === 'plane';
-      const alpha = this.activeIdx >= LEGS.length ? 0.86 : returning && i < returnStart ? 0.3 : 0.62;
+      const alpha = this.activeIdx >= LEGS.length ? 0.86 : returning && i < returnStart ? 0.3 : 0.65;
       ctx.save();
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      ctx.strokeStyle = isPlane ? `rgba(244, 63, 94, ${alpha * 0.28})` : `rgba(229, 198, 135, ${alpha * 0.28})`;
+      ctx.strokeStyle = isPlane ? `rgba(239, 35, 60, ${alpha * 0.28})` : `rgba(226, 232, 240, ${alpha * 0.25})`;
       ctx.lineWidth = 6.5;
       strokePath(this.paths[i]);
-      ctx.strokeStyle = isPlane ? `rgba(244, 63, 94, ${alpha})` : `rgba(229, 198, 135, ${alpha})`;
+      ctx.strokeStyle = isPlane ? `rgba(239, 35, 60, ${alpha})` : `rgba(226, 232, 240, ${alpha})`;
       ctx.lineWidth = isPlane ? 2.2 : 2.6;
       strokePath(this.paths[i]);
       ctx.restore();
@@ -1032,10 +1032,10 @@ export class JourneyMap {
       ctx.save();
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      ctx.strokeStyle = isPlane ? 'rgba(244, 63, 94, 0.24)' : 'rgba(229, 198, 135, 0.26)';
+      ctx.strokeStyle = isPlane ? 'rgba(239, 35, 60, 0.26)' : 'rgba(248, 250, 252, 0.28)';
       ctx.lineWidth = 10;
       strokePath(this.activeSlice);
-      ctx.strokeStyle = isPlane ? '#f43f5e' : '#e5c687';
+      ctx.strokeStyle = isPlane ? '#ef233c' : '#f8fafc';
       ctx.lineWidth = isPlane ? 2.8 : 3.2;
       strokePath(this.activeSlice);
       ctx.restore();
@@ -1200,22 +1200,22 @@ export class JourneyMap {
         ctx.stroke();
       } else {
         const g = ctx.createRadialGradient(0, 0, 2, 0, 0, 18);
-        g.addColorStop(0, 'rgba(229, 198, 135, 0.55)');
-        g.addColorStop(1, 'rgba(229, 198, 135, 0)');
+        g.addColorStop(0, 'rgba(248, 250, 252, 0.55)');
+        g.addColorStop(1, 'rgba(248, 250, 252, 0)');
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(0, 0, 18, 0, Math.PI * 2);
         ctx.fill();
 
         // Sleek high-speed rail capsule pointing -Y
-        ctx.fillStyle = '#e5c687';
-        ctx.strokeStyle = '#090f1d';
+        ctx.fillStyle = '#f8fafc';
+        ctx.strokeStyle = '#cb0e1c';
         ctx.lineWidth = 1.2;
         ctx.beginPath();
         ctx.roundRect(-4.5, -11, 9, 22, 4.5);
         ctx.fill();
         ctx.stroke();
-        ctx.fillStyle = '#090f1d';
+        ctx.fillStyle = '#111216';
         ctx.fillRect(-2.4, -7, 4.8, 3.2);
         ctx.fillRect(-2.4, -1.5, 4.8, 4);
       }

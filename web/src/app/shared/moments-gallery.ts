@@ -74,10 +74,10 @@ import { MomentPhoto } from '../data/tour';
       display: block;
       width: 100%;
       padding: 0;
-      border: 1px solid var(--border);
-      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
       overflow: hidden;
-      background: var(--ink-dark);
+      background: var(--ink-dark-2);
       aspect-ratio: 9 / 16;
       cursor: pointer;
       text-align: left;
@@ -210,11 +210,12 @@ import { MomentPhoto } from '../data/tour';
 
     .lb-cap span {
       display: block;
+      font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: #ff6b78;
     }
 
     .lb-cap strong {

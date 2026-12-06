@@ -1,24 +1,27 @@
 <article class="chapter" [class.chapter--featured]="chapter().featured" [id]="chapter().id">
-  <header class="head">
-    <div class="head-copy">
-      <p class="kicker">{{ chapter().flag }} {{ i18n.pick(chapter().kicker) }}</p>
+  <div class="split">
+    <aside class="aside">
+      <div class="index-row">
+        <span class="idx">{{ indexCode() }}</span>
+        <span class="kicker">{{ chapter().flag }} {{ i18n.pick(chapter().country) }}</span>
+      </div>
       <h3>{{ i18n.pick(chapter().title) }}</h3>
       <p class="subtitle">{{ i18n.pick(chapter().subtitle) }}</p>
-    </div>
-  </header>
+    </aside>
 
-  <div class="cards" [class.cards--four]="chapter().places.length === 4">
-    @for (p of chapter().places; track p.location + p.image) {
-      <figure class="card">
-        <div class="media">
-          <img [src]="p.image" [alt]="i18n.pick(p.title)" loading="lazy" referrerpolicy="no-referrer" />
-        </div>
-        <figcaption>
-          <span class="loc">{{ p.location }}</span>
-          <strong>{{ i18n.pick(p.title) }}</strong>
-          <p>{{ i18n.pick(p.caption) }}</p>
-        </figcaption>
-      </figure>
-    }
+    <div class="cards" [class.cards--two]="chapter().places.length === 4">
+      @for (p of chapter().places; track p.location + p.image) {
+        <figure class="card">
+          <div class="media">
+            <img [src]="p.image" [alt]="i18n.pick(p.title)" loading="lazy" referrerpolicy="no-referrer" />
+          </div>
+          <figcaption>
+            <span class="loc">{{ p.location }}</span>
+            <strong>{{ i18n.pick(p.title) }}</strong>
+            <p>{{ i18n.pick(p.caption) }}</p>
+          </figcaption>
+        </figure>
+      }
+    </div>
   </div>
 </article>

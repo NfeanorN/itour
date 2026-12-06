@@ -8,7 +8,7 @@
 
 .cockpit {
   border-radius: var(--r-xl);
-  background: #090e18;
+  background: #0e1014;
   color: var(--text-on-dark);
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: var(--shadow-lg);
@@ -17,7 +17,7 @@
 
 .cockpit-top {
   padding: 20px 26px 18px;
-  background: linear-gradient(180deg, #0d1526 0%, #090e18 100%);
+  background: linear-gradient(180deg, #161920 0%, #0e1014 100%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
@@ -188,13 +188,13 @@
 .bar-fill {
   height: 100%;
   border-radius: 99px;
-  background: linear-gradient(90deg, #c8102e 0%, #f43f5e 100%);
-  box-shadow: 0 0 10px rgba(244, 63, 94, 0.55);
+  background: linear-gradient(90deg, #cb0e1c 0%, #ef233c 100%);
+  box-shadow: 0 0 10px rgba(239, 35, 60, 0.55);
 }
 
 .bar-fill--train {
-  background: linear-gradient(90deg, #9d7b3a 0%, #e5c687 100%);
-  box-shadow: 0 0 10px rgba(200, 168, 107, 0.5);
+  background: linear-gradient(90deg, #94a3b8 0%, #f8fafc 100%);
+  box-shadow: 0 0 10px rgba(226, 232, 240, 0.45);
 }
 
 .bar-marker {
@@ -203,15 +203,15 @@
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: #f43f5e;
+  background: #ef233c;
   border: 2px solid #ffffff;
   transform: translate(-50%, -50%);
-  box-shadow: 0 0 14px rgba(244, 63, 94, 0.9);
+  box-shadow: 0 0 14px rgba(239, 35, 60, 0.9);
 }
 
 .bar-marker--train {
-  background: #e5c687;
-  box-shadow: 0 0 14px rgba(229, 198, 135, 0.85);
+  background: #e2e8f0;
+  box-shadow: 0 0 14px rgba(226, 232, 240, 0.85);
 }
 
 .status-pill {
@@ -244,9 +244,9 @@
 
 .status-pill[data-tone='rail'],
 .status-pill[data-tone='alpine'] {
-  color: #f3d9a4;
-  border-color: rgba(200, 168, 107, 0.45);
-  background: rgba(200, 168, 107, 0.14);
+  color: #f1f5f9;
+  border-color: rgba(226, 232, 240, 0.42);
+  background: rgba(226, 232, 240, 0.14);
 }
 
 .status-pill[data-tone='arrived'] {
@@ -333,7 +333,7 @@
   font-size: 10.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: #ff6b78;
   margin-bottom: 4px;
 }
 
@@ -346,7 +346,7 @@
 
 .telemetry {
   padding: 18px 26px 22px;
-  background: #090f1d;
+  background: #111318;
   border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
@@ -426,7 +426,7 @@
 
 .spd-line {
   fill: none;
-  stroke: rgba(229, 198, 135, 0.55);
+  stroke: rgba(226, 232, 240, 0.6);
   stroke-width: 1.4;
   stroke-dasharray: 4 4;
 }

@@ -10,4 +10,9 @@ import { Chapter } from '../data/tour';
 export class CityChapter {
   readonly i18n = inject(I18nService);
   readonly chapter = input.required<Chapter>();
+  readonly index = input(1);
+
+  indexCode(): string {
+    return String(this.index()).padStart(2, '0');
+  }
 }
