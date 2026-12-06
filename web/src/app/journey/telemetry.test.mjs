@@ -15,6 +15,7 @@ import {
   ADVANTAGES,
   CHAPTERS,
   EXCLUDED,
+  FOUNDERS,
   INCLUDED,
   LEGS,
   MOMENTS,
@@ -119,8 +120,10 @@ test('ARALA bilingual Classic Eurotour data prioritizes Winter-Spring, clarifies
   assert.equal(winterSpring[3].price.ru, '1 250 000 ₸');
 
   assert.equal(INCLUDED.length, 7);
-  assert.ok(INCLUDED[1].kk.includes('Еуропа ішіндегі'), 'must clarify intra-Europe transfers');
-  assert.ok(INCLUDED[1].ru.includes('внутри Европы'), 'must clarify intra-Europe transfers in ru');
+  assert.ok(INCLUDED[0].kk.includes('Астана') && INCLUDED[0].kk.includes('Шымкент') && INCLUDED[0].kk.includes('Ақтау'));
+  assert.ok(INCLUDED[1].kk.includes('Еуропа ішіндегі') && INCLUDED[1].kk.includes('пойыз') && INCLUDED[1].kk.includes('авиабилеттер'));
+  assert.ok(INCLUDED[1].ru.includes('поезда') && INCLUDED[1].ru.includes('авиабилеты'));
+  assert.ok(FOUNDERS.names.kk.startsWith('Қайрат') && FOUNDERS.names.ru.startsWith('Қайрат'), 'Kairat must be listed first');
   assert.equal(EXCLUDED.length, 6);
   assert.equal(ADVANTAGES.length, 6);
   assert.ok(ADVANTAGES.some((a) => a.title.kk.includes('5 ел')));
@@ -193,8 +196,12 @@ test('map uses preloaded local 50m vector canvas (zero external tiles), Kazakh-n
   assert.ok(!/Жаңадан қосылды|Новинка|\+ Барселона/.test(homeHtml), 'no новинка / + Барселона badges in home.html');
   assert.ok(homeHtml.includes('5 ел · 9 қала') && homeHtml.includes('ВАТИКАН'), 'home.html must reflect 5 countries incl. Vatican');
   assert.ok(
-    homeHtml.includes('Еуропа ішіндегі қалалар арасындағы трансферлер'),
-    'home.html must specify intra-Europe intercity transfers',
+    homeHtml.includes('Астана') && homeHtml.includes('Шымкент') && homeHtml.includes('Ақтау'),
+    'home.html must mention Astana, Shymkent, Aktau departures',
+  );
+  assert.ok(
+    homeHtml.includes('пойыз және авиабилеттер'),
+    'home.html must explicitly state intra-Europe trains and flights are included',
   );
   assert.ok(
     homeHtml.indexOf('winterSpringWaves') < homeHtml.indexOf('summerWaves'),
