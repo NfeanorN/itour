@@ -39,25 +39,32 @@
         <button type="button" class="btn btn--primary" (click)="openBooking()">
           {{ i18n.t('Орын брондау · 1 190 000 ₸ бастап', 'Забронировать · от 1 190 000 ₸') }}
         </button>
-        <a href="#route" class="btn btn--ghost-light">
-          {{ i18n.t('Маршрут картасы', 'Карта маршрута') }}
+        <a routerLink="/visa" class="btn btn--ghost-light">
+          {{ i18n.t('Виза туралы · 90%', 'Виза · 90% одобрений') }}
         </a>
       </div>
     </div>
 
-    <div class="hero-strip" [attr.aria-label]="i18n.t('Қыс–Көктем негізгі күндері', 'Основные заезды Зима–Весна')">
-      <div class="strip-head">
-        <span class="strip-badge">{{ i18n.t('Қыс–Көктем · Акцент', 'Зима–Весна · Акцент') }}</span>
-        <strong>{{ i18n.t('1 190 000 ₸ бастап / 1 адам', 'от 1 190 000 ₸ / чел.') }}</strong>
+    <div class="hero-facts" [attr.aria-label]="i18n.t('Турдың басты шарттары', 'Ключевые условия тура')">
+      <a href="#dates" class="fact-item">
+        <span class="fact-label">{{ i18n.t('Қыс–Көктем', 'Зима–Весна') }}</span>
+        <strong>{{ i18n.t('1 190 000 ₸ бастап', 'от 1 190 000 ₸') }}</strong>
+      </a>
+
+      <div class="fact-item">
+        <span class="fact-label">{{ i18n.t('Ұшу қалалары', 'Города вылета') }}</span>
+        <strong>{{ i18n.t('Алматы · Астана · Шымкент · Ақтау', 'Алматы · Астана · Шымкент · Актау') }}</strong>
       </div>
-      <div class="strip-waves">
-        @for (w of winterSpringWaves; track w.id) {
-          <button type="button" class="strip-btn" (click)="openBooking(w)">
-            <span>{{ i18n.pick(w.dates) }}</span>
-            <strong>{{ i18n.pick(w.price) }} →</strong>
-          </button>
-        }
+
+      <div class="fact-item">
+        <span class="fact-label">{{ i18n.t('Еуропа ішінде', 'Внутри Европы') }}</span>
+        <strong>{{ i18n.t('Пойыз бен авиабилет кіреді', 'Поезда и авиабилеты включены') }}</strong>
       </div>
+
+      <a routerLink="/visa" class="fact-item fact-item--accent">
+        <span class="fact-label">{{ i18n.t('Виза қолдауы', 'Визовая поддержка') }}</span>
+        <strong>{{ i18n.t('90% мақұлдау · 18 фото →', '90% одобрений · 18 фото →') }}</strong>
+      </a>
     </div>
   </div>
 </section>
@@ -130,6 +137,61 @@
   </div>
 </section>
 
+<section class="sec sec--dark" id="moments">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-kicker">{{ i18n.t('Шынайы эмоциялар', 'Живые эмоции') }}</p>
+      <h2 class="sec-title">
+        {{ i18n.t('Туристеріміздің', 'Кадры наших туристов') }}
+        <em>{{ i18n.t('сапардағы сәттері', 'из поездок') }}</em>
+      </h2>
+      <p class="sec-lead">
+        {{
+          i18n.t(
+            'Жақыннан көру үшін кез келген суретті басыңыз.',
+            'Нажмите на любой кадр, чтобы рассмотреть ближе.'
+          )
+        }}
+      </p>
+    </header>
+
+    <app-moments-gallery [moments]="moments" />
+  </div>
+</section>
+
+<section class="sec" id="visa-spotlight">
+  <div class="wrap">
+    <div class="visa-spot">
+      <div class="visa-spot-copy">
+        <span class="sec-kicker">{{ i18n.pick(visaHero.eyebrow) }}</span>
+        <div class="visa-rate-line">
+          <span class="visa-rate-num">{{ visaHero.rate }}</span>
+          <h2 class="sec-title">{{ i18n.pick(visaHero.title) }}</h2>
+        </div>
+        <p class="visa-spot-lead">{{ i18n.pick(visaHero.lead) }}</p>
+
+        <div class="visa-spot-actions">
+          <a routerLink="/visa" class="btn btn--primary">
+            {{ i18n.t('Виза туралы толығырақ · 18 нақты виза →', 'Подробнее о визе · 18 реальных виз →') }}
+          </a>
+          <a [href]="waVisaUrl()" target="_blank" rel="noreferrer" class="btn btn--ghost">
+            WhatsApp · +7 777 205 7252
+          </a>
+        </div>
+      </div>
+
+      <div class="visa-spot-grid">
+        @for (v of visaPreview; track v.id) {
+          <a routerLink="/visa" class="visa-thumb" [attr.aria-label]="i18n.pick(v.country) + ' — ' + i18n.pick(v.type)">
+            <img [src]="v.image" [alt]="i18n.pick(v.country) + ' виза'" loading="lazy" />
+            <span class="visa-thumb-tag">{{ v.flag }} {{ i18n.pick(v.country) }}</span>
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
 <div id="route">
   <app-journey-map />
 </div>
@@ -177,29 +239,7 @@
   </div>
 </section>
 
-<section class="sec sec--dark" id="moments">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="sec-kicker">{{ i18n.t('Шынайы эмоциялар', 'Живые эмоции') }}</p>
-      <h2 class="sec-title">
-        {{ i18n.t('Туристеріміздің', 'Кадры наших туристов') }}
-        <em>{{ i18n.t('сапардағы сәттері', 'из поездок') }}</em>
-      </h2>
-      <p class="sec-lead">
-        {{
-          i18n.t(
-            'Жақыннан көру үшін кез келген суретті басыңыз.',
-            'Нажмите на любой кадр, чтобы рассмотреть ближе.'
-          )
-        }}
-      </p>
-    </header>
-
-    <app-moments-gallery [moments]="moments" />
-  </div>
-</section>
-
-<section class="sec" id="included">
+<section class="sec sec--soft" id="included">
   <div class="wrap">
     <header class="sec-head">
       <p class="sec-kicker">{{ i18n.t('Ашық шарттар', 'Прозрачные условия') }}</p>
@@ -231,7 +271,7 @@
   </div>
 </section>
 
-<section class="sec sec--soft" id="why">
+<section class="sec" id="why">
   <div class="wrap">
     <header class="sec-head">
       <p class="sec-kicker">{{ i18n.t('ARALA командасы', 'Команда ARALA') }}</p>
@@ -269,7 +309,7 @@
   </div>
 </section>
 
-<section class="sec" id="more">
+<section class="sec sec--soft" id="more">
   <div class="wrap">
     <header class="sec-head">
       <p class="sec-kicker">{{ i18n.t('Сондай-ақ ARALA-да', 'Также в ARALA') }}</p>
@@ -288,9 +328,15 @@
           <p class="off-desc">{{ i18n.pick(o.description) }}</p>
           <div class="off-foot">
             <strong>{{ i18n.pick(o.price) }}</strong>
-            <a [href]="offeringWa(o.phone, i18n.pick(o.waText))" target="_blank" rel="noreferrer" class="off-link">
-              {{ i18n.t('WhatsApp-тан білу →', 'Узнать в WhatsApp →') }}
-            </a>
+            @if (o.id === 'visas') {
+              <a routerLink="/visa" class="off-link">
+                {{ i18n.t('Виза бетіне өту →', 'Страница о визе →') }}
+              </a>
+            } @else {
+              <a [href]="offeringWa(o.phone, i18n.pick(o.waText))" target="_blank" rel="noreferrer" class="off-link">
+                {{ i18n.t('WhatsApp-тан білу →', 'Узнать в WhatsApp →') }}
+              </a>
+            }
           </div>
         </article>
       }
@@ -298,7 +344,7 @@
   </div>
 </section>
 
-<section class="sec sec--soft" id="book">
+<section class="sec" id="book">
   <div class="wrap">
     <div class="book-box">
       <div class="book-copy">
@@ -324,8 +370,8 @@
         </div>
         <p class="book-visa-note">
           {{ i18n.t('Тек виза немесе жеке маршрут керек пе?', 'Нужна только виза или индивидуальный маршрут?') }}
-          <a [href]="waVisaUrl()" target="_blank" rel="noreferrer">
-            {{ i18n.t('+7 777 205 7252 нөміріне жазыңыз →', 'Напишите на +7 777 205 7252 →') }}
+          <a routerLink="/visa">
+            {{ i18n.t('Виза беті (90% қолдау) →', 'Раздел о визе (90%) →') }}
           </a>
         </p>
       </div>

@@ -23,6 +23,7 @@ import {
   WHATSAPP_TOURS,
   whatsappLink,
 } from '../data/tour.ts';
+import { APPROVED_VISAS, VISA_HERO_COPY } from '../data/visa.ts';
 
 test('flightAltitude climbs from 0, cruises near peak, and lands cleanly at 0', () => {
   assert.equal(flightAltitude(0, 11000), 0);
@@ -216,4 +217,29 @@ test('map uses preloaded local 50m vector canvas (zero external tiles), Kazakh-n
   assert.ok(mapSrc.includes('/data/eurasia-map.json'), 'map must preload local vector JSON');
   assert.ok(!mapSrc.includes('leaflet'), 'map must not depend on flaky raster Leaflet tiles');
   assert.ok(mapSrc.indexOf('this.destroyRef.onDestroy') < mapSrc.indexOf('if (reduced)'), 'onDestroy before reduced return');
+});
+
+test('dedicated /visa page route, navigation, 90% copy, and all 18 approved visa images exist', () => {
+  const routesSrc = readFileSync(resolve(import.meta.dirname, '..', 'app.routes.ts'), 'utf8');
+  assert.ok(routesSrc.includes("path: 'visa'"), 'app.routes.ts must register /visa route');
+
+  const navSrc = readFileSync(resolve(import.meta.dirname, '..', 'layout', 'nav.ts'), 'utf8');
+  assert.ok(navSrc.includes('routerLink="/visa"'), 'nav.ts must link to /visa');
+
+  assert.equal(APPROVED_VISAS.length, 18, 'expected 18 approved visa items');
+  for (const visa of APPROVED_VISAS) {
+    assert.ok(visa.country.kk && visa.country.ru);
+    assert.ok(visa.type.kk && visa.type.ru);
+    const rel = visa.image.replace(/^\//, '');
+    assert.ok(existsSync(resolve(import.meta.dirname, '..', '..', '..', 'public', rel)), `missing visa image ${rel}`);
+  }
+
+  assert.equal(VISA_HERO_COPY.title.kk, 'Виза бойынша уайымдамаңыз!');
+  assert.equal(VISA_HERO_COPY.rate, '90%');
+
+  const homeHtml = readFileSync(resolve(import.meta.dirname, '..', 'pages', 'home.html'), 'utf8');
+  const visaHtml = readFileSync(resolve(import.meta.dirname, '..', 'pages', 'visa.html'), 'utf8');
+  assert.ok(homeHtml.includes('routerLink="/visa"'), 'home.html must link to /visa');
+  assert.ok(visaHtml.includes('approved') || visaHtml.includes('#proof'), 'visa.html must include #proof gallery');
+  assert.ok(homeHtml.includes('visaHero') && visaHtml.includes('heroCopy.lead'), 'pages must render Visa 90% copy');
 });

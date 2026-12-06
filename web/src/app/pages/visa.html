@@ -1,0 +1,371 @@
+<section class="visa-hero">
+  <div class="wrap visa-hero-grid">
+    <div class="visa-hero-copy">
+      <span class="visa-eyebrow">{{ i18n.pick(heroCopy.eyebrow) }}</span>
+      <h1>{{ i18n.pick(heroCopy.title) }}</h1>
+      <p class="visa-lead">{{ i18n.pick(heroCopy.lead) }}</p>
+
+      <div class="visa-actions">
+        <a [href]="waVisaDirectUrl()" target="_blank" rel="noreferrer" class="btn btn--primary">
+          WhatsApp · +7 777 205 7252
+        </a>
+        <a href="#proof" class="btn btn--ghost-light">
+          {{ i18n.t('18 нақты визаны көру ↓', 'Смотреть 18 реальных виз ↓') }}
+        </a>
+      </div>
+
+      <div class="visa-trust-row">
+        <div class="trust-stat">
+          <strong>{{ heroCopy.rate }}</strong>
+          <span>{{ i18n.pick(heroCopy.rateCaption) }}</span>
+        </div>
+        <div class="trust-stat">
+          <strong>18+</strong>
+          <span>{{ i18n.t('Шенген және Ұлыбритания / АҚШ кейстері', 'Реальные кейсы виз клиентов') }}</span>
+        </div>
+        <div class="trust-stat">
+          <strong>{{ i18n.t('Тегін', 'Бесплатно') }}</strong>
+          <span>{{ i18n.t('ARALA турына кіреді', 'входит в стоимость тура') }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="visa-fan-panel">
+      <div class="fan-top">
+        <span class="fan-badge">{{ i18n.t('Мақұлданған төлқұжаттар', 'Одобренные визы') }}</span>
+        <span class="fan-cities">{{ i18n.t('Астана · Алматы консулдықтары', 'Консульства Астаны и Алматы') }}</span>
+      </div>
+
+      <div class="fan-cards">
+        @for (v of heroFan; track v.id; let i = $index) {
+          <button
+            type="button"
+            class="fan-card"
+            [class]="'fan-card fan-card--' + i"
+            (click)="openVisaAt(i === 0 ? 0 : i === 1 ? 1 : 4)"
+            [attr.aria-label]="i18n.pick(v.country) + ' — ' + i18n.pick(v.type)"
+          >
+            <img [src]="v.image" [alt]="i18n.pick(v.country) + ' виза'" />
+            <span class="fan-cap">{{ v.flag }} {{ i18n.pick(v.country) }}</span>
+          </button>
+        }
+      </div>
+
+      <p class="fan-note">
+        {{
+          i18n.t(
+            'Әр сурет — клиенттеріміздің қолына алған шынайы визасы. Қарап шығу үшін басыңыз.',
+            'Каждое фото — реальная полученная виза наших туристов. Нажмите, чтобы увеличить.'
+          )
+        }}
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="proof">
+  <div class="wrap">
+    <header class="proof-head">
+      <div class="sec-head" style="margin-bottom: 0">
+        <p class="sec-kicker">{{ i18n.t('Нақты дәлел · 18 фото', 'Реальные результаты · 18 фото') }}</p>
+        <h2 class="sec-title">
+          {{ i18n.t('Клиенттеріміз алған', 'Одобренные визы') }}
+          <em>{{ i18n.t('дайын визалар', 'наших туристов') }}</em>
+        </h2>
+        <p class="sec-lead">
+          {{
+            i18n.t(
+              'Италия, Испания, Франция және Германия — туристік Шенген мен ұзақ мерзімді визалар. Жеке деректер қауіпсіздік үшін жабылған.',
+              'Италия, Испания, Франция и Германия — туристический Шенген и долгосрочные визы. Персональные данные скрыты ради приватности.'
+            )
+          }}
+        </p>
+      </div>
+
+      <div class="filter-pills" role="tablist" [attr.aria-label]="i18n.t('Ел бойынша сүзгі', 'Фильтр по странам')">
+        <button type="button" [class.is-on]="countryFilter() === 'all'" (click)="setFilter('all')">
+          {{ i18n.t('Барлығы (18)', 'Все (18)') }}
+        </button>
+        <button type="button" [class.is-on]="countryFilter() === 'italy'" (click)="setFilter('italy')">
+          🇮🇹 Италия (11)
+        </button>
+        <button type="button" [class.is-on]="countryFilter() === 'spain'" (click)="setFilter('spain')">
+          🇪🇸 Испания (3)
+        </button>
+        <button type="button" [class.is-on]="countryFilter() === 'france'" (click)="setFilter('france')">
+          🇫🇷 Франция (3)
+        </button>
+        <button type="button" [class.is-on]="countryFilter() === 'germany'" (click)="setFilter('germany')">
+          🇩🇪 Германия (1)
+        </button>
+      </div>
+    </header>
+
+    <div class="visa-grid">
+      @for (v of visibleVisas(); track v.id; let i = $index) {
+        <button
+          type="button"
+          class="visa-card"
+          (click)="openVisaAt(i)"
+          [attr.aria-label]="i18n.pick(v.country) + ' — ' + i18n.pick(v.type)"
+        >
+          <div class="visa-photo">
+            <img [src]="v.image" [alt]="i18n.pick(v.country) + ' ' + i18n.pick(v.type)" loading="lazy" />
+            <span class="visa-pill">{{ v.flag }} {{ i18n.pick(v.country) }}</span>
+          </div>
+          <div class="visa-meta">
+            <strong>{{ i18n.pick(v.type) }}</strong>
+            <span>{{ i18n.pick(v.issuedIn) }} · {{ i18n.pick(v.duration) }}</span>
+          </div>
+        </button>
+      }
+    </div>
+  </div>
+
+  <dialog #visaDialog class="lightbox" (click)="onBackdrop($event)" (cancel)="closeLightbox()">
+    @if (activeVisa(); as cur) {
+      <div class="lb-frame" (click)="$event.stopPropagation()">
+        <button type="button" class="lb-close" (click)="closeLightbox()" [attr.aria-label]="i18n.t('Жабу', 'Закрыть')">
+          ✕
+        </button>
+        <button
+          type="button"
+          class="lb-nav lb-nav--prev"
+          (click)="stepVisa(-1)"
+          [attr.aria-label]="i18n.t('Алдыңғы виза', 'Предыдущая виза')"
+        >
+          ‹
+        </button>
+        <img [src]="cur.image" [alt]="i18n.pick(cur.country)" />
+        <button
+          type="button"
+          class="lb-nav lb-nav--next"
+          (click)="stepVisa(1)"
+          [attr.aria-label]="i18n.t('Келесі виза', 'Следующая виза')"
+        >
+          ›
+        </button>
+        <div class="lb-cap">
+          <div>
+            <span class="lb-tag">{{ cur.flag }} {{ i18n.pick(cur.country) }} · {{ i18n.pick(cur.issuedIn) }}</span>
+            <strong>{{ i18n.pick(cur.type) }}</strong>
+            <p>{{ i18n.pick(cur.duration) }}</p>
+          </div>
+          <span class="lb-count">{{ activeVisaIndex() + 1 }} / {{ visibleVisas().length }}</span>
+        </div>
+      </div>
+    }
+  </dialog>
+</section>
+
+<section class="sec sec--soft" id="steps">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-kicker">{{ i18n.t('Қадам-қадаммен', 'Шаг за шагом') }}</p>
+      <h2 class="sec-title">
+        {{ i18n.t('Виза рәсімдеу', 'Как проходит') }}
+        <em>{{ i18n.t('қалай өтеді', 'подготовка к визе') }}</em>
+      </h2>
+    </header>
+
+    <div class="steps-grid">
+      @for (s of steps; track s.num) {
+        <article class="step-card">
+          <span class="step-num">{{ s.num }}</span>
+          <h3>{{ i18n.pick(s.title) }}</h3>
+          <p>{{ i18n.pick(s.text) }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="checklist">
+  <div class="wrap">
+    <div class="docs-header">
+      <div class="sec-head" style="margin-bottom: 0">
+        <p class="sec-kicker">{{ i18n.t('Құжаттар тізімі', 'Список документов') }}</p>
+        <h2 class="sec-title">
+          {{ i18n.t('Кімге қандай', 'Что нужно для') }}
+          <em>{{ i18n.t('құжат керек', 'подачи на визу') }}</em>
+        </h2>
+      </div>
+
+      <div class="profile-tabs" role="tablist">
+        @for (p of profileDocs; track p.key) {
+          <button type="button" [class.is-on]="profileTab() === p.key" (click)="profileTab.set(p.key)">
+            {{ i18n.pick(p.label) }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="docs-board">
+      <article class="docs-col">
+        <h3>{{ i18n.t('Барлығына ортақ негізгі пакет', 'Базовый пакет для всех') }}</h3>
+        <ul>
+          @for (item of baseDocs; track item.ru) {
+            <li><span class="ico-check" aria-hidden="true">✓</span>{{ i18n.pick(item) }}</li>
+          }
+        </ul>
+      </article>
+
+      <article class="docs-col docs-col--profile">
+        <h3>{{ i18n.pick(currentProfile().label) }}</h3>
+        <p class="profile-summary">{{ i18n.pick(currentProfile().summary) }}</p>
+        <ul>
+          @for (item of currentProfile().items; track item.ru) {
+            <li><span class="ico-check" aria-hidden="true">✓</span>{{ i18n.pick(item) }}</li>
+          }
+        </ul>
+      </article>
+    </div>
+
+    <div class="ledger-split">
+      <article class="ledger-card">
+        <h3>{{ i18n.t('ARALA қолдауына не кіреді', 'Что делает команда ARALA') }}</h3>
+        <ul>
+          @for (item of supportIncluded; track item.ru) {
+            <li><span class="ico-in" aria-hidden="true">✓</span>{{ i18n.pick(item) }}</li>
+          }
+        </ul>
+      </article>
+
+      <article class="ledger-card">
+        <h3>{{ i18n.t('Бөлек төленетін алымдар', 'Что оплачивается отдельно') }}</h3>
+        <ul>
+          @for (item of separateFees; track item.ru) {
+            <li><span class="ico-out" aria-hidden="true">•</span>{{ i18n.pick(item) }}</li>
+          }
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--soft" id="faq">
+  <div class="wrap faq-wrap">
+    <header class="sec-head">
+      <p class="sec-kicker">{{ i18n.t('Жиі қойылатын сұрақтар', 'Частые вопросы') }}</p>
+      <h2 class="sec-title">
+        {{ i18n.t('Виза туралы', 'Главное') }}
+        <em>{{ i18n.t('маңызды сұрақтар', 'перед подачей') }}</em>
+      </h2>
+    </header>
+
+    <div class="faq-list">
+      @for (item of faq; track item.id) {
+        <div class="faq-item" [class.is-open]="activeFaq() === item.id">
+          <button type="button" class="faq-q" [attr.aria-expanded]="activeFaq() === item.id" (click)="toggleFaq(item.id)">
+            <span>{{ i18n.pick(item.q) }}</span>
+            <span class="faq-plus" aria-hidden="true">{{ activeFaq() === item.id ? '−' : '+' }}</span>
+          </button>
+          @if (activeFaq() === item.id) {
+            <div class="faq-a">
+              <p>{{ i18n.pick(item.a) }}</p>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="visa-consult">
+  <div class="wrap">
+    <div class="consult-box">
+      <div class="consult-copy">
+        <p class="sec-kicker">{{ i18n.t('Виза кеңесшісі · +7 777 205 7252', 'Визовый отдел · +7 777 205 7252') }}</p>
+        <h2 class="sec-title">
+          {{ i18n.t('Құжаттарыңызды тегін', 'Проверим ваши шансы') }}
+          <em>{{ i18n.t('талдап берейік', 'в WhatsApp сегодня') }}</em>
+        </h2>
+        <p class="consult-lead">
+          {{
+            i18n.t(
+              'Аты-жөніңізді қалдырыңыз — паспортыңыз бен жағдайыңызға қарап, қай елге және қашан тапсырған дұрыс екенін нақты айтып береміз.',
+              'Оставьте заявку — подскажем, в какое консульство лучше подаваться именно в вашей ситуации и какие документы подготовить.'
+            )
+          }}
+        </p>
+
+        <div class="consult-links">
+          <a [href]="waVisaDirectUrl()" target="_blank" rel="noreferrer" class="btn btn--dark">
+            WhatsApp · +7 777 205 7252
+          </a>
+          <a routerLink="/" class="btn btn--ghost">
+            {{ i18n.t('← Еуротур бағдарламасына оралу', '← Вернуться к программе Евротура') }}
+          </a>
+        </div>
+      </div>
+
+      @if (sent()) {
+        <div class="consult-thanks">
+          <span class="ok-badge">✓ {{ i18n.t('WhatsApp чаты ашылды', 'Чат WhatsApp открыт') }}</span>
+          <h3>{{ i18n.t('Өтініміңіз жіберілді!', 'Ответим в ближайшее время!') }}</h3>
+          <p>
+            {{
+              i18n.t(
+                'Егер WhatsApp терезесі ашылмаса, төмендегі батырманы басыңыз:',
+                'Если WhatsApp не открылся автоматически, нажмите кнопку ниже:'
+              )
+            }}
+          </p>
+          <div class="form-actions">
+            <a [href]="formWaUrl()" target="_blank" rel="noreferrer" class="btn btn--primary">
+              {{ i18n.t('WhatsApp-ты ашу', 'Открыть WhatsApp') }}
+            </a>
+            <button type="button" class="btn btn--ghost" (click)="sent.set(false)">
+              {{ i18n.t('Қайта жіберу', 'Заполнить снова') }}
+            </button>
+          </div>
+        </div>
+      } @else {
+        <form class="consult-form" [formGroup]="form" (ngSubmit)="submit()">
+          <label>
+            {{ i18n.t('Есіміңіз *', 'Ваше имя *') }}
+            <input formControlName="name" [placeholder]="i18n.t('Мысалы: Аружан', 'Например: Аружан')" />
+          </label>
+
+          <div class="two">
+            <label>
+              {{ i18n.t('Қалаңыз', 'Ваш город') }}
+              <select formControlName="city">
+                <option value="Алматы">Алматы</option>
+                <option value="Астана">Астана</option>
+                <option value="Шымкент">Шымкент</option>
+                <option value="Ақтау">Ақтау</option>
+                <option value="Басқа қала">{{ i18n.t('Басқа қала', 'Другой город') }}</option>
+              </select>
+            </label>
+
+            <label>
+              {{ i18n.t('Мақсатыңыз', 'Что интересует') }}
+              <select formControlName="format">
+                <option value="eurotour">{{ i18n.t('ARALA Еуротур + Виза', 'Евротур ARALA + Виза') }}</option>
+                <option value="only-visa">{{ i18n.t('Тек виза рәсімдеу', 'Только оформление визы') }}</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            {{ i18n.t('Сұрағыңыз (міндетті емес)', 'Ваш вопрос (необязательно)') }}
+            <textarea
+              rows="2"
+              formControlName="message"
+              [placeholder]="i18n.t('Бұрын шенген болды ма, қай елге керек...', 'Был ли ранее шенген, в какую страну нужна виза...')"
+            ></textarea>
+          </label>
+
+          @if (err()) {
+            <p class="form-err">{{ err() }}</p>
+          }
+
+          <button type="submit" class="btn btn--primary" style="width: 100%">
+            {{ i18n.t('WhatsApp-та виза кеңесін алу →', 'Получить консультацию в WhatsApp →') }}
+          </button>
+        </form>
+      }
+    </div>
+  </div>
+</section>

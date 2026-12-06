@@ -1,12 +1,12 @@
 import { afterNextRender, Component, computed, DestroyRef, HostListener, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { I18nService } from '../core/i18n';
 import { WHATSAPP_TOURS, whatsappLink } from '../data/tour';
 import { AralaLogo } from '../shared/arala-logo';
 
 @Component({
   selector: 'app-nav',
-  imports: [RouterLink, AralaLogo],
+  imports: [RouterLink, RouterLinkActive, AralaLogo],
   template: `
     <header class="nav" [class.nav--scrolled]="scrolled()">
       <div class="wrap bar">
@@ -19,7 +19,10 @@ import { AralaLogo } from '../shared/arala-logo';
           <a routerLink="/" fragment="route">{{ i18n.t('Маршрут', 'Маршрут') }}</a>
           <a routerLink="/" fragment="cities">{{ i18n.t('Қалалар', 'Города') }}</a>
           <a routerLink="/" fragment="moments">{{ i18n.t('Жанды фото', 'Живые фото') }}</a>
-          <a routerLink="/" fragment="included">{{ i18n.t('Шарттар', 'Что включено') }}</a>
+          <a routerLink="/visa" routerLinkActive="is-on" class="visa-pill-link">
+            <span class="visa-dot" aria-hidden="true"></span>
+            {{ i18n.t('Виза · 90%', 'Виза · 90%') }}
+          </a>
         </nav>
 
         <div class="actions">
@@ -73,6 +76,9 @@ import { AralaLogo } from '../shared/arala-logo';
             <a routerLink="/" fragment="moments" (click)="menuOpen.set(false)">
               {{ i18n.t('Турдан жанды фотолар', 'Фото с туров') }}
             </a>
+            <a routerLink="/visa" class="sheet-visa" (click)="menuOpen.set(false)">
+              {{ i18n.t('Виза · 90% қолдау (18 фото)', 'Виза · поддержка 90% (18 фото)') }}
+            </a>
             <a routerLink="/" fragment="included" (click)="menuOpen.set(false)">
               {{ i18n.t('Бағаға не кіреді', 'Что включено') }}
             </a>
@@ -90,7 +96,7 @@ import { AralaLogo } from '../shared/arala-logo';
       position: fixed;
       inset: 0 0 auto;
       z-index: 60;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(250, 248, 245, 0.88);
       backdrop-filter: saturate(1.4) blur(14px);
       border-bottom: 1px solid var(--border);
       transition:
@@ -100,9 +106,9 @@ import { AralaLogo } from '../shared/arala-logo';
     }
 
     .nav--scrolled {
-      background: rgba(255, 255, 255, 0.98);
+      background: rgba(250, 248, 245, 0.97);
       border-bottom-color: var(--border-strong);
-      box-shadow: 0 6px 20px rgba(17, 18, 22, 0.06);
+      box-shadow: 0 6px 20px rgba(22, 20, 18, 0.06);
     }
 
     .bar {
@@ -136,6 +142,35 @@ import { AralaLogo } from '../shared/arala-logo';
     .links a:hover,
     .links a.is-on {
       color: var(--ruby);
+    }
+
+    .visa-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--r-pill);
+      background: var(--ruby-soft);
+      color: var(--ruby) !important;
+      font-weight: 800;
+    }
+
+    .visa-pill-link:hover,
+    .visa-pill-link.is-on {
+      background: var(--ruby);
+      color: #ffffff !important;
+    }
+
+    .visa-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .sheet-visa {
+      color: var(--ruby) !important;
+      background: var(--ruby-soft);
     }
 
     .actions {

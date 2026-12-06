@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { I18nService } from '../core/i18n';
 import {
   ADVANTAGES,
@@ -21,6 +22,7 @@ import {
 } from '../data/tour';
 import { CityChapter } from '../journey/city-chapter';
 import { JourneyMap } from '../journey/journey-map';
+import { APPROVED_VISAS, VISA_HERO_COPY } from '../data/visa';
 import { BookingModal } from '../shared/booking-modal';
 import { MomentsGallery } from '../shared/moments-gallery';
 
@@ -28,6 +30,7 @@ import { MomentsGallery } from '../shared/moments-gallery';
   selector: 'app-home',
   imports: [
     ReactiveFormsModule,
+    RouterLink,
     JourneyMap,
     CityChapter,
     BookingModal,
@@ -54,6 +57,13 @@ export class Home {
   readonly founders = FOUNDERS;
   readonly offerings = OTHER_OFFERINGS;
   readonly ig = INSTAGRAM;
+  readonly visaHero = VISA_HERO_COPY;
+  readonly visaPreview = [
+    APPROVED_VISAS[0],
+    APPROVED_VISAS[1],
+    APPROVED_VISAS[4],
+    APPROVED_VISAS[5],
+  ];
 
   readonly countryFilter = signal<CountryFilter>('all');
   readonly visibleChapters = computed(() => {

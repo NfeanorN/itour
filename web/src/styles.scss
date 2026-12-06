@@ -1,42 +1,42 @@
 @import 'lenis/dist/lenis.css';
 
 :root {
-  --bg: #ffffff;
+  --bg: #faf8f5;
   --surface: #ffffff;
-  --surface-soft: #f5f6f8;
-  --surface-tint: #eceef2;
-  --ink-dark: #111216;
-  --ink-dark-2: #181a20;
-  --ink-dark-3: #23262f;
+  --surface-soft: #f2eee8;
+  --surface-tint: #e7e1d7;
+  --ink-dark: #141210;
+  --ink-dark-2: #1e1b18;
+  --ink-dark-3: #2b2723;
 
-  --text: #111216;
-  --text-muted: #4b5262;
-  --text-subtle: #707787;
+  --text: #161412;
+  --text-muted: #58524b;
+  --text-subtle: #847c72;
   --text-on-dark: #ffffff;
-  --text-on-dark-muted: #c8cdd8;
-  --text-on-dark-subtle: #8c93a3;
+  --text-on-dark-muted: #d6cfc7;
+  --text-on-dark-subtle: #a39a90;
 
-  --ruby: #cb0e1c;
-  --ruby-hover: #a60b16;
+  --ruby: #c8101e;
+  --ruby-hover: #a30c18;
   --ruby-glow: #ef233c;
-  --ruby-soft: rgba(203, 14, 28, 0.08);
+  --ruby-soft: rgba(200, 16, 30, 0.09);
 
-  --alpine: #111216;
+  --alpine: #141210;
   --danger: #b42318;
   --success: #15803d;
 
-  --border: #e5e7ec;
-  --border-strong: #cfd4de;
+  --border: rgba(22, 20, 18, 0.09);
+  --border-strong: rgba(22, 20, 18, 0.16);
   --border-dark: rgba(255, 255, 255, 0.12);
 
-  --shadow-sm: 0 1px 3px rgba(17, 18, 22, 0.04);
-  --shadow-md: 0 10px 28px rgba(17, 18, 22, 0.08);
-  --shadow-lg: 0 22px 54px rgba(17, 18, 22, 0.14);
+  --shadow-sm: 0 2px 10px rgba(22, 20, 18, 0.05);
+  --shadow-md: 0 12px 32px rgba(22, 20, 18, 0.09);
+  --shadow-lg: 0 24px 56px rgba(22, 20, 18, 0.16);
 
-  --r-xl: 20px;
-  --r-lg: 14px;
-  --r-md: 10px;
-  --r-sm: 8px;
+  --r-xl: 28px;
+  --r-lg: 20px;
+  --r-md: 14px;
+  --r-sm: 10px;
   --r-pill: 999px;
 
   --font-sans: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -108,7 +108,7 @@ a {
 }
 
 .sec {
-  padding: 48px 0;
+  padding: 58px 0;
 }
 
 .sec--soft {
@@ -121,7 +121,7 @@ a {
 }
 
 .sec-head {
-  margin-bottom: 26px;
+  margin-bottom: 28px;
   max-width: 720px;
 }
 
@@ -129,17 +129,20 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin: 0 0 8px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  margin: 0 0 10px;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  background: var(--ruby-soft);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--ruby);
 }
 
 .sec--dark .sec-kicker {
-  color: #ff6b78;
+  background: rgba(255, 107, 120, 0.16);
+  color: #ff8590;
 }
 
 .sec-title {
