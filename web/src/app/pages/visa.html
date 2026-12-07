@@ -1,7 +1,7 @@
 <section class="visa-hero">
   <div class="wrap visa-hero-grid">
     <div class="visa-hero-copy">
-      <span class="visa-eyebrow">{{ i18n.pick(heroCopy.eyebrow) }}</span>
+      <p class="sec-kicker">{{ i18n.pick(heroCopy.eyebrow) }}</p>
       <h1>{{ i18n.pick(heroCopy.title) }}</h1>
       <p class="visa-lead">{{ i18n.pick(heroCopy.lead) }}</p>
 
@@ -9,114 +9,71 @@
         <a [href]="waVisaDirectUrl()" target="_blank" rel="noreferrer" class="btn btn--primary">
           WhatsApp · +7 777 205 7252
         </a>
-        <a href="#proof" class="btn btn--ghost-light">
-          {{ i18n.t('18 нақты визаны көру ↓', 'Смотреть 18 реальных виз ↓') }}
+        <a routerLink="/" class="btn btn--ghost">
+          {{ i18n.t('← Еуротурға оралу', '← Вернуться к туру') }}
         </a>
       </div>
-
-      <div class="visa-trust-row">
-        <div class="trust-stat">
-          <strong>{{ heroCopy.rate }}</strong>
-          <span>{{ i18n.pick(heroCopy.rateCaption) }}</span>
-        </div>
-        <div class="trust-stat">
-          <strong>18+</strong>
-          <span>{{ i18n.t('Шенген және Ұлыбритания / АҚШ кейстері', 'Реальные кейсы виз клиентов') }}</span>
-        </div>
-        <div class="trust-stat">
-          <strong>{{ i18n.t('Тегін', 'Бесплатно') }}</strong>
-          <span>{{ i18n.t('ARALA турына кіреді', 'входит в стоимость тура') }}</span>
-        </div>
-      </div>
     </div>
 
-    <div class="visa-fan-panel">
-      <div class="fan-top">
-        <span class="fan-badge">{{ i18n.t('Мақұлданған төлқұжаттар', 'Одобренные визы') }}</span>
-        <span class="fan-cities">{{ i18n.t('Астана · Алматы консулдықтары', 'Консульства Астаны и Алматы') }}</span>
+    <aside class="stat-sculpture" [attr.aria-label]="i18n.pick(heroCopy.rateCaption)">
+      <div class="stat-top">
+        <strong class="stat-num">{{ heroCopy.rate }}</strong>
+        <p class="stat-cap">{{ i18n.pick(heroCopy.rateCaption) }}</p>
       </div>
-
-      <div class="fan-cards">
-        @for (v of heroFan; track v.id; let i = $index) {
-          <button
-            type="button"
-            class="fan-card"
-            [class]="'fan-card fan-card--' + i"
-            (click)="openVisaAt(i === 0 ? 0 : i === 1 ? 1 : 4)"
-            [attr.aria-label]="i18n.pick(v.country) + ' — ' + i18n.pick(v.type)"
-          >
-            <img [src]="v.image" [alt]="i18n.pick(v.country) + ' виза'" />
-            <span class="fan-cap">{{ v.flag }} {{ i18n.pick(v.country) }}</span>
-          </button>
-        }
-      </div>
-
-      <p class="fan-note">
-        {{
-          i18n.t(
-            'Әр сурет — клиенттеріміздің қолына алған шынайы визасы. Қарап шығу үшін басыңыз.',
-            'Каждое фото — реальная полученная виза наших туристов. Нажмите, чтобы увеличить.'
-          )
-        }}
-      </p>
-    </div>
+      <ul class="stat-facts">
+        <li>{{ i18n.t('ARALA турымен бірге сүйемелдеу тегін', 'Сопровождение включено в стоимость тура ARALA') }}</li>
+        <li>{{ i18n.t('Астана және Алматы виза орталықтары', 'Визовые центры в Астане и Алматы') }}</li>
+        <li>{{ i18n.t('Құжат жинаудан бастап қолға алғанға дейін қолдау', 'Полная поддержка от чек-листа до выдачи паспорта') }}</li>
+      </ul>
+    </aside>
   </div>
 </section>
 
 <section class="sec" id="proof">
   <div class="wrap">
-    <header class="proof-head">
+    <div class="strip-bar">
       <div class="sec-head" style="margin-bottom: 0">
-        <p class="sec-kicker">{{ i18n.t('Нақты дәлел · 18 фото', 'Реальные результаты · 18 фото') }}</p>
+        <p class="sec-kicker">{{ i18n.t('Шынайы нәтиже', 'Реальные результаты') }}</p>
         <h2 class="sec-title">
-          {{ i18n.t('Клиенттеріміз алған', 'Одобренные визы') }}
-          <em>{{ i18n.t('дайын визалар', 'наших туристов') }}</em>
+          {{ i18n.t('Мақұлданған', 'Одобренные визы') }}
+          <em>{{ i18n.t('Шенген визалары', 'наших туристов') }}</em>
         </h2>
-        <p class="sec-lead">
-          {{
-            i18n.t(
-              'Италия, Испания, Франция және Германия — туристік Шенген мен ұзақ мерзімді визалар. Жеке деректер қауіпсіздік үшін жабылған.',
-              'Италия, Испания, Франция и Германия — туристический Шенген и долгосрочные визы. Персональные данные скрыты ради приватности.'
-            )
-          }}
-        </p>
       </div>
 
-      <div class="filter-pills" role="tablist" [attr.aria-label]="i18n.t('Ел бойынша сүзгі', 'Фильтр по странам')">
-        <button type="button" [class.is-on]="countryFilter() === 'all'" (click)="setFilter('all')">
-          {{ i18n.t('Барлығы (18)', 'Все (18)') }}
-        </button>
-        <button type="button" [class.is-on]="countryFilter() === 'italy'" (click)="setFilter('italy')">
-          🇮🇹 Италия (11)
-        </button>
-        <button type="button" [class.is-on]="countryFilter() === 'spain'" (click)="setFilter('spain')">
-          🇪🇸 Испания (3)
-        </button>
-        <button type="button" [class.is-on]="countryFilter() === 'france'" (click)="setFilter('france')">
-          🇫🇷 Франция (3)
-        </button>
-        <button type="button" [class.is-on]="countryFilter() === 'germany'" (click)="setFilter('germany')">
-          🇩🇪 Германия (1)
-        </button>
-      </div>
-    </header>
-
-    <div class="visa-grid">
-      @for (v of visibleVisas(); track v.id; let i = $index) {
+      <div class="strip-arrows">
         <button
           type="button"
-          class="visa-card"
+          class="arrow-btn"
+          (click)="scrollStrip(-1)"
+          [attr.aria-label]="i18n.t('Солға жылжыту', 'Прокрутить влево')"
+        >
+          ‹
+        </button>
+        <button
+          type="button"
+          class="arrow-btn"
+          (click)="scrollStrip(1)"
+          [attr.aria-label]="i18n.t('Оңға жылжыту', 'Прокрутить вправо')"
+        >
+          ›
+        </button>
+      </div>
+    </div>
+
+    <div #stripTrack class="visa-strip">
+      @for (v of visas; track v.id; let i = $index) {
+        <button
+          type="button"
+          class="strip-card"
           (click)="openVisaAt(i)"
           [attr.aria-label]="i18n.pick(v.country) + ' — ' + i18n.pick(v.type)"
         >
-          <div class="visa-photo">
+          <div class="strip-photo">
             <img [src]="v.image" [alt]="i18n.pick(v.country) + ' ' + i18n.pick(v.type)" loading="lazy" />
-            <span class="visa-pill">{{ v.flag }} {{ i18n.pick(v.country) }}</span>
           </div>
-          <div class="visa-meta">
-            <strong>{{ i18n.pick(v.type) }}</strong>
-            <span>{{ i18n.pick(v.issuedIn) }} · {{ i18n.pick(v.duration) }}</span>
-          </div>
+          <span class="strip-cap">
+            {{ v.flag }} {{ i18n.pick(v.country) }} · {{ i18n.pick(v.type) }} · {{ i18n.pick(v.issuedIn) }}
+          </span>
         </button>
       }
     </div>
@@ -149,48 +106,36 @@
           <div>
             <span class="lb-tag">{{ cur.flag }} {{ i18n.pick(cur.country) }} · {{ i18n.pick(cur.issuedIn) }}</span>
             <strong>{{ i18n.pick(cur.type) }}</strong>
-            <p>{{ i18n.pick(cur.duration) }}</p>
           </div>
-          <span class="lb-count">{{ activeVisaIndex() + 1 }} / {{ visibleVisas().length }}</span>
+          <span class="lb-count">{{ activeVisaIndex() + 1 }} / {{ visas.length }}</span>
         </div>
       </div>
     }
   </dialog>
 </section>
 
-<section class="sec sec--soft" id="steps">
+<section class="sec sec--soft" id="checklist">
   <div class="wrap">
     <header class="sec-head">
-      <p class="sec-kicker">{{ i18n.t('Қадам-қадаммен', 'Шаг за шагом') }}</p>
+      <p class="sec-kicker">{{ i18n.t('Қалай өтеді және қандай құжаттар', 'Процесс и документы') }}</p>
       <h2 class="sec-title">
-        {{ i18n.t('Виза рәсімдеу', 'Как проходит') }}
-        <em>{{ i18n.t('қалай өтеді', 'подготовка к визе') }}</em>
+        {{ i18n.t('4 кезеңде', 'Оформление визы') }}
+        <em>{{ i18n.t('толық сүйемелдеу', 'в 4 понятных шага') }}</em>
       </h2>
     </header>
 
-    <div class="steps-grid">
+    <div class="process-rows">
       @for (s of steps; track s.num) {
-        <article class="step-card">
-          <span class="step-num">{{ s.num }}</span>
+        <div class="proc-row">
+          <span class="proc-num">{{ s.num }}</span>
           <h3>{{ i18n.pick(s.title) }}</h3>
           <p>{{ i18n.pick(s.text) }}</p>
-        </article>
+        </div>
       }
     </div>
-  </div>
-</section>
 
-<section class="sec" id="checklist">
-  <div class="wrap">
     <div class="docs-header">
-      <div class="sec-head" style="margin-bottom: 0">
-        <p class="sec-kicker">{{ i18n.t('Құжаттар тізімі', 'Список документов') }}</p>
-        <h2 class="sec-title">
-          {{ i18n.t('Кімге қандай', 'Что нужно для') }}
-          <em>{{ i18n.t('құжат керек', 'подачи на визу') }}</em>
-        </h2>
-      </div>
-
+      <h3>{{ i18n.t('Кімге қандай құжаттар керек?', 'Необходимые документы') }}</h3>
       <div class="profile-tabs" role="tablist">
         @for (p of profileDocs; track p.key) {
           <button type="button" [class.is-on]="profileTab() === p.key" (click)="profileTab.set(p.key)">
@@ -202,7 +147,7 @@
 
     <div class="docs-board">
       <article class="docs-col">
-        <h3>{{ i18n.t('Барлығына ортақ негізгі пакет', 'Базовый пакет для всех') }}</h3>
+        <h4>{{ i18n.t('Барлығына ортақ негізгі пакет', 'Базовый пакет для всех') }}</h4>
         <ul>
           @for (item of baseDocs; track item.ru) {
             <li><span class="ico-check" aria-hidden="true">✓</span>{{ i18n.pick(item) }}</li>
@@ -211,7 +156,7 @@
       </article>
 
       <article class="docs-col docs-col--profile">
-        <h3>{{ i18n.pick(currentProfile().label) }}</h3>
+        <h4>{{ i18n.pick(currentProfile().label) }}</h4>
         <p class="profile-summary">{{ i18n.pick(currentProfile().summary) }}</p>
         <ul>
           @for (item of currentProfile().items; track item.ru) {
@@ -221,59 +166,39 @@
       </article>
     </div>
 
-    <div class="ledger-split">
-      <article class="ledger-card">
-        <h3>{{ i18n.t('ARALA қолдауына не кіреді', 'Что делает команда ARALA') }}</h3>
-        <ul>
-          @for (item of supportIncluded; track item.ru) {
-            <li><span class="ico-in" aria-hidden="true">✓</span>{{ i18n.pick(item) }}</li>
-          }
-        </ul>
-      </article>
-
-      <article class="ledger-card">
-        <h3>{{ i18n.t('Бөлек төленетін алымдар', 'Что оплачивается отдельно') }}</h3>
-        <ul>
-          @for (item of separateFees; track item.ru) {
-            <li><span class="ico-out" aria-hidden="true">•</span>{{ i18n.pick(item) }}</li>
-          }
-        </ul>
-      </article>
-    </div>
+    <p class="fees-strip">{{ i18n.pick(feesNote) }}</p>
   </div>
 </section>
 
-<section class="sec sec--soft" id="faq">
-  <div class="wrap faq-wrap">
-    <header class="sec-head">
-      <p class="sec-kicker">{{ i18n.t('Жиі қойылатын сұрақтар', 'Частые вопросы') }}</p>
-      <h2 class="sec-title">
-        {{ i18n.t('Виза туралы', 'Главное') }}
-        <em>{{ i18n.t('маңызды сұрақтар', 'перед подачей') }}</em>
-      </h2>
-    </header>
-
-    <div class="faq-list">
-      @for (item of faq; track item.id) {
-        <div class="faq-item" [class.is-open]="activeFaq() === item.id">
-          <button type="button" class="faq-q" [attr.aria-expanded]="activeFaq() === item.id" (click)="toggleFaq(item.id)">
-            <span>{{ i18n.pick(item.q) }}</span>
-            <span class="faq-plus" aria-hidden="true">{{ activeFaq() === item.id ? '−' : '+' }}</span>
-          </button>
-          @if (activeFaq() === item.id) {
-            <div class="faq-a">
-              <p>{{ i18n.pick(item.a) }}</p>
-            </div>
-          }
-        </div>
-      }
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="visa-consult">
+<section class="sec" id="faq">
   <div class="wrap">
-    <div class="consult-box">
+    <div class="faq-block">
+      <header class="sec-head">
+        <p class="sec-kicker">{{ i18n.t('Сұрақ-жауап', 'Частые вопросы') }}</p>
+        <h2 class="sec-title">
+          {{ i18n.t('Тапсыру алдындағы', 'Главное') }}
+          <em>{{ i18n.t('маңызды сұрақтар', 'перед подачей') }}</em>
+        </h2>
+      </header>
+
+      <div class="faq-list">
+        @for (item of faq; track item.id) {
+          <div class="faq-item" [class.is-open]="activeFaq() === item.id">
+            <button type="button" class="faq-q" [attr.aria-expanded]="activeFaq() === item.id" (click)="toggleFaq(item.id)">
+              <span>{{ i18n.pick(item.q) }}</span>
+              <span class="faq-plus" aria-hidden="true">{{ activeFaq() === item.id ? '−' : '+' }}</span>
+            </button>
+            @if (activeFaq() === item.id) {
+              <div class="faq-a">
+                <p>{{ i18n.pick(item.a) }}</p>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="consult-box" id="visa-consult">
       <div class="consult-copy">
         <p class="sec-kicker">{{ i18n.t('Виза кеңесшісі · +7 777 205 7252', 'Визовый отдел · +7 777 205 7252') }}</p>
         <h2 class="sec-title">
@@ -283,7 +208,7 @@
         <p class="consult-lead">
           {{
             i18n.t(
-              'Аты-жөніңізді қалдырыңыз — паспортыңыз бен жағдайыңызға қарап, қай елге және қашан тапсырған дұрыс екенін нақты айтып береміз.',
+              'Аты-жөніңізді қалдырыңыз — паспортыңыз бен жағдайыңызға қарап, қай елге және қашан тапсырған дұрыс екенін айтып береміз.',
               'Оставьте заявку — подскажем, в какое консульство лучше подаваться именно в вашей ситуации и какие документы подготовить.'
             )
           }}
@@ -294,7 +219,7 @@
             WhatsApp · +7 777 205 7252
           </a>
           <a routerLink="/" class="btn btn--ghost">
-            {{ i18n.t('← Еуротур бағдарламасына оралу', '← Вернуться к программе Евротура') }}
+            {{ i18n.t('← Еуротур бағдарламасы', '← Программа Евротура') }}
           </a>
         </div>
       </div>

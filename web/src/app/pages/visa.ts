@@ -7,13 +7,11 @@ import {
   APPROVED_VISAS,
   VISA_BASE_DOCS,
   VISA_FAQ,
+  VISA_FEES_NOTE,
   VISA_HERO_COPY,
   VISA_PROFILE_DOCS,
-  VISA_SEPARATE_FEES,
   VISA_STEPS,
-  VISA_SUPPORT_INCLUDED,
   type ApprovedVisa,
-  type VisaCountryKey,
   type VisaProfileKey,
 } from '../data/visa';
 
@@ -27,31 +25,23 @@ export class VisaPage {
   private readonly fb = inject(FormBuilder);
   readonly i18n = inject(I18nService);
   private readonly lightbox = viewChild<ElementRef<HTMLDialogElement>>('visaDialog');
+  private readonly stripTrack = viewChild<ElementRef<HTMLDivElement>>('stripTrack');
 
   readonly heroCopy = VISA_HERO_COPY;
   readonly visas = APPROVED_VISAS;
-  readonly heroFan = [APPROVED_VISAS[0], APPROVED_VISAS[1], APPROVED_VISAS[4]];
   readonly steps = VISA_STEPS;
   readonly baseDocs = VISA_BASE_DOCS;
   readonly profileDocs = VISA_PROFILE_DOCS;
-  readonly supportIncluded = VISA_SUPPORT_INCLUDED;
-  readonly separateFees = VISA_SEPARATE_FEES;
+  readonly feesNote = VISA_FEES_NOTE;
   readonly faq = VISA_FAQ;
 
-  readonly countryFilter = signal<VisaCountryKey>('all');
   readonly profileTab = signal<VisaProfileKey>('employee');
   readonly activeFaq = signal<string | null>(VISA_FAQ[0].id);
   readonly activeVisaIndex = signal(-1);
 
-  readonly visibleVisas = computed(() => {
-    const filter = this.countryFilter();
-    return filter === 'all' ? this.visas : this.visas.filter((v) => v.countryKey === filter);
-  });
-
   readonly activeVisa = computed<ApprovedVisa | null>(() => {
     const idx = this.activeVisaIndex();
-    const list = this.visibleVisas();
-    return idx >= 0 && idx < list.length ? list[idx] : null;
+    return idx >= 0 && idx < this.visas.length ? this.visas[idx] : null;
   });
 
   readonly currentProfile = computed(
@@ -109,9 +99,12 @@ export class VisaPage {
     this.form.valueChanges.subscribe(() => this.formTick.update((n) => n + 1));
   }
 
-  setFilter(key: VisaCountryKey): void {
-    this.countryFilter.set(key);
-    this.activeVisaIndex.set(-1);
+  scrollStrip(dir: -1 | 1): void {
+    const el = this.stripTrack()?.nativeElement;
+    if (!el) {
+      return;
+    }
+    el.scrollBy({ left: dir * 340, behavior: 'smooth' });
   }
 
   toggleFaq(id: string): void {
@@ -135,7 +128,7 @@ export class VisaPage {
   }
 
   stepVisa(delta: number): void {
-    const len = this.visibleVisas().length;
+    const len = this.visas.length;
     if (!len) {
       return;
     }

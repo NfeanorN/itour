@@ -28,7 +28,7 @@ import { AralaLogo } from '../shared/arala-logo';
           <a routerLink="/" fragment="route">{{ i18n.t('Маршрут картасы', 'Карта маршрута') }}</a>
           <a routerLink="/" fragment="cities">{{ i18n.t('Қалалар және Альпі', 'Города и Альпы') }}</a>
           <a routerLink="/" fragment="moments">{{ i18n.t('Жанды фото', 'Живые фото') }}</a>
-          <a routerLink="/visa">{{ i18n.t('Виза · 90% қолдау', 'Виза · поддержка 90%') }}</a>
+          <a routerLink="/visa">{{ i18n.t('Визалық қолдау', 'Визовая поддержка') }}</a>
           <a routerLink="/" fragment="included">{{ i18n.t('Бағаға не кіреді', 'Что включено') }}</a>
         </div>
 

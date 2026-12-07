@@ -219,14 +219,15 @@ test('map uses preloaded local 50m vector canvas (zero external tiles), Kazakh-n
   assert.ok(mapSrc.indexOf('this.destroyRef.onDestroy') < mapSrc.indexOf('if (reduced)'), 'onDestroy before reduced return');
 });
 
-test('dedicated /visa page route, navigation, 90% copy, and all 18 approved visa images exist', () => {
+test('dedicated /visa page route, navigation, 90% copy, and curated approved visa images exist without count clutter', () => {
   const routesSrc = readFileSync(resolve(import.meta.dirname, '..', 'app.routes.ts'), 'utf8');
   assert.ok(routesSrc.includes("path: 'visa'"), 'app.routes.ts must register /visa route');
 
   const navSrc = readFileSync(resolve(import.meta.dirname, '..', 'layout', 'nav.ts'), 'utf8');
   assert.ok(navSrc.includes('routerLink="/visa"'), 'nav.ts must link to /visa');
 
-  assert.equal(APPROVED_VISAS.length, 18, 'expected 18 approved visa items');
+  assert.ok(APPROVED_VISAS.length >= 10, `expected at least 10 curated visa items, got ${APPROVED_VISAS.length}`);
+  assert.equal(APPROVED_VISAS.length, 12, 'expected 12 curated landscape visa items');
   for (const visa of APPROVED_VISAS) {
     assert.ok(visa.country.kk && visa.country.ru);
     assert.ok(visa.type.kk && visa.type.ru);
@@ -240,6 +241,17 @@ test('dedicated /visa page route, navigation, 90% copy, and all 18 approved visa
   const homeHtml = readFileSync(resolve(import.meta.dirname, '..', 'pages', 'home.html'), 'utf8');
   const visaHtml = readFileSync(resolve(import.meta.dirname, '..', 'pages', 'visa.html'), 'utf8');
   assert.ok(homeHtml.includes('routerLink="/visa"'), 'home.html must link to /visa');
-  assert.ok(visaHtml.includes('approved') || visaHtml.includes('#proof'), 'visa.html must include #proof gallery');
+  assert.ok(visaHtml.includes('id="proof"') && visaHtml.includes('visa-strip'), 'visa.html must include proof horizontal strip');
   assert.ok(homeHtml.includes('visaHero') && visaHtml.includes('heroCopy.lead'), 'pages must render Visa 90% copy');
+
+  for (const [label, src] of [
+    ['home.html', homeHtml],
+    ['visa.html', visaHtml],
+    ['nav.ts', navSrc],
+  ]) {
+    assert.ok(
+      !/18 фото|18 нақты виза|18 реальных виз/i.test(src),
+      `${label} must not contain embarrassing "18 фото" file-count strings`,
+    );
+  }
 });

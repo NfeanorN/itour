@@ -19,9 +19,8 @@ import { AralaLogo } from '../shared/arala-logo';
           <a routerLink="/" fragment="route">{{ i18n.t('Маршрут', 'Маршрут') }}</a>
           <a routerLink="/" fragment="cities">{{ i18n.t('Қалалар', 'Города') }}</a>
           <a routerLink="/" fragment="moments">{{ i18n.t('Жанды фото', 'Живые фото') }}</a>
-          <a routerLink="/visa" routerLinkActive="is-on" class="visa-pill-link">
-            <span class="visa-dot" aria-hidden="true"></span>
-            {{ i18n.t('Виза · 90%', 'Виза · 90%') }}
+          <a routerLink="/visa" routerLinkActive="is-on">
+            {{ i18n.t('Виза', 'Виза') }}
           </a>
         </nav>
 
@@ -76,8 +75,8 @@ import { AralaLogo } from '../shared/arala-logo';
             <a routerLink="/" fragment="moments" (click)="menuOpen.set(false)">
               {{ i18n.t('Турдан жанды фотолар', 'Фото с туров') }}
             </a>
-            <a routerLink="/visa" class="sheet-visa" (click)="menuOpen.set(false)">
-              {{ i18n.t('Виза · 90% қолдау (18 фото)', 'Виза · поддержка 90% (18 фото)') }}
+            <a routerLink="/visa" (click)="menuOpen.set(false)">
+              {{ i18n.t('Визалық сүйемелдеу', 'Визовая поддержка') }}
             </a>
             <a routerLink="/" fragment="included" (click)="menuOpen.set(false)">
               {{ i18n.t('Бағаға не кіреді', 'Что включено') }}
@@ -142,35 +141,6 @@ import { AralaLogo } from '../shared/arala-logo';
     .links a:hover,
     .links a.is-on {
       color: var(--ruby);
-    }
-
-    .visa-pill-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: var(--r-pill);
-      background: var(--ruby-soft);
-      color: var(--ruby) !important;
-      font-weight: 800;
-    }
-
-    .visa-pill-link:hover,
-    .visa-pill-link.is-on {
-      background: var(--ruby);
-      color: #ffffff !important;
-    }
-
-    .visa-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    .sheet-visa {
-      color: var(--ruby) !important;
-      background: var(--ruby-soft);
     }
 
     .actions {

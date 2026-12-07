@@ -324,7 +324,7 @@ a.fact-item:hover {
   position: relative;
   border-radius: var(--r-lg);
   overflow: hidden;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   background: var(--surface-soft);
   box-shadow: var(--shadow-sm);
   transition: transform 0.2s ease, box-shadow 0.2s ease;

@@ -61,7 +61,7 @@ export class Home {
   readonly visaPreview = [
     APPROVED_VISAS[0],
     APPROVED_VISAS[1],
-    APPROVED_VISAS[4],
+    APPROVED_VISAS[3],
     APPROVED_VISAS[5],
   ];
 
